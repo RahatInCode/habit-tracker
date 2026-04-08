@@ -4,1295 +4,2452 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>90-Day Discipline Tracker</title>
+    <title>Sir's Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap');
-
         :root {
             --bg: #0d0d0d;
-            --surface: #141414;
-            --surface2: #1a1a1a;
-            --border: #2a2a2a;
-            --border2: #333;
+            --s1: #141414;
+            --s2: #1c1c1c;
+            --b1: #252525;
+            --b2: #333;
             --text: #e8e8e8;
-            --muted: #666;
-            --muted2: #444;
-            --green: #22c55e;
-            --green-dim: #16783a;
-            --green-bg: #0a1f10;
-            --red: #ef4444;
-            --red-dim: #7f1d1d;
-            --red-bg: #1a0808;
-            --amber: #f59e0b;
-            --amber-bg: #1a1200;
-            --blue: #3b82f6;
-            --blue-bg: #0a0f1a;
-            --purple: #a855f7;
+            --mu: #666;
+            --mu2: #444;
+            --g: #22c55e;
+            --gbg: #091a0f;
+            --gdim: #16783a;
+            --r: #ef4444;
+            --rbg: #1a0808;
+            --rdim: #7f1d1d;
+            --amb: #f59e0b;
+            --abg: #1a1200;
+            --bl: #3b82f6;
+            --blbg: #0a0f1a;
+            --pu: #a855f7;
+            --pubg: #130a1f
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
-            padding: 0;
+            padding: 0
         }
 
+        html,
         body {
             background: var(--bg);
             color: var(--text);
             font-family: 'Syne', sans-serif;
-            min-height: 100vh;
-            padding: 0;
+            min-height: 100vh
         }
 
         .mono {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono', monospace
         }
 
-        /* SETUP SCREEN */
-        #setup-screen {
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--b2);
+            border-radius: 2px
+        }
+
+        /* SETUP */
+        #setup {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 2rem
         }
 
-        .setup-box {
-            background: var(--surface);
-            border: 1px solid var(--border2);
+        .sc {
+            background: var(--s1);
+            border: 1px solid var(--b2);
             border-radius: 16px;
-            padding: 3rem;
-            max-width: 480px;
-            width: 100%;
-            text-align: center;
+            padding: 2.5rem;
+            max-width: 460px;
+            width: 100%
         }
 
-        .setup-box h1 {
+        .sc h1 {
             font-size: 2rem;
             font-weight: 800;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.5rem;
+            letter-spacing: -.03em;
+            margin-bottom: .4rem
         }
 
-        .setup-box p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 2rem;
+        .sc>p {
+            color: var(--mu);
+            font-size: .84rem;
             line-height: 1.6;
+            margin-bottom: 1.5rem
         }
 
-        .setup-box label {
+        .fl {
+            margin-bottom: 1.1rem
+        }
+
+        .fl label {
             display: block;
-            text-align: left;
-            font-size: 0.8rem;
-            color: var(--muted);
-            margin-bottom: 0.4rem;
-            letter-spacing: 0.05em;
+            font-size: .7rem;
             text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--mu);
+            margin-bottom: .35rem
         }
 
-        .setup-box input[type="date"] {
+        .fi {
             width: 100%;
             background: var(--bg);
-            border: 1px solid var(--border2);
-            border-radius: 8px;
+            border: 1px solid var(--b2);
+            border-radius: 7px;
             color: var(--text);
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1rem;
-            padding: 0.75rem 1rem;
-            margin-bottom: 1.5rem;
+            font-size: .88rem;
+            padding: .65rem .85rem;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color .2s
         }
 
-        .setup-box input[type="date"]:focus {
-            border-color: var(--green);
+        .fi:focus {
+            border-color: var(--g)
         }
 
-        .btn-start {
+        .rg {
+            display: flex;
+            gap: .65rem
+        }
+
+        .ro {
+            flex: 1;
+            background: var(--bg);
+            border: 1px solid var(--b2);
+            border-radius: 8px;
+            padding: .8rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all .2s
+        }
+
+        .ro.sel {
+            border-color: var(--g);
+            background: var(--gbg)
+        }
+
+        .ro h4 {
+            font-size: .82rem;
+            font-weight: 700
+        }
+
+        .ro p {
+            font-size: .68rem;
+            color: var(--mu);
+            margin-top: 2px;
+            line-height: 1.3
+        }
+
+        .bp {
             width: 100%;
-            background: var(--green);
+            background: var(--g);
             color: #000;
             border: none;
             border-radius: 8px;
             font-family: 'Syne', sans-serif;
-            font-size: 1rem;
+            font-size: .93rem;
             font-weight: 700;
-            padding: 0.9rem;
+            padding: .82rem;
             cursor: pointer;
-            letter-spacing: 0.02em;
-            transition: opacity 0.2s, transform 0.1s;
+            margin-top: .5rem;
+            transition: opacity .2s
         }
 
-        .btn-start:hover {
-            opacity: 0.9;
+        .bp:hover {
+            opacity: .88
         }
 
-        .btn-start:active {
-            transform: scale(0.99);
-        }
-
-        /* MAIN APP */
+        /* APP */
         #app {
             display: none;
+            min-height: 100vh
         }
 
-        /* HEADER */
-        .header {
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 2rem;
+        /* TOPBAR */
+        .topbar {
+            background: var(--s1);
+            border-bottom: 1px solid var(--b1);
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: .75rem;
+            padding: 0 1.25rem;
             position: sticky;
             top: 0;
             z-index: 100;
+            height: 50px;
+            overflow-x: auto
         }
 
-        .header-left h2 {
-            font-size: 0.75rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            font-weight: 500;
-        }
-
-        .header-left h1 {
-            font-size: 1.5rem;
+        .brand {
+            font-size: .82rem;
             font-weight: 800;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
+            white-space: nowrap;
+            margin-right: .5rem
         }
 
-        .header-right {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
+        .brand span {
+            color: var(--g)
         }
 
-        .stat-pill {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.4rem 0.8rem;
-            text-align: center;
-            min-width: 70px;
-        }
-
-        .stat-pill .val {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .stat-pill .lbl {
-            font-size: 0.65rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .phase-tag {
-            padding: 0.3rem 0.8rem;
+        .ntab {
+            padding: .35rem .8rem;
             border-radius: 6px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
+            border: none;
+            background: transparent;
+            color: var(--mu);
+            font-family: 'Syne', sans-serif;
+            font-size: .78rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all .15s
+        }
+
+        .ntab:hover {
+            background: var(--s2);
+            color: var(--text)
+        }
+
+        .ntab.active {
+            background: var(--s2);
+            color: var(--text);
+            font-weight: 700
+        }
+
+        .topbar-end {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            flex-shrink: 0
+        }
+
+        .dbadge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .68rem;
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            border-radius: 5px;
+            padding: .2rem .55rem;
+            white-space: nowrap
         }
 
         /* PUNISHMENT BANNER */
-        #punishment-banner {
-            background: var(--red-bg);
-            border-bottom: 2px solid var(--red);
-            padding: 1rem 2rem;
-            display: none;
+        #punbanner {
+            background: var(--rbg);
+            border-bottom: 2px solid var(--r);
+            padding: .8rem 1.5rem;
+            display: none
         }
 
-        .punishment-title {
-            font-size: 0.7rem;
+        .pt {
+            font-size: .65rem;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: var(--red);
+            letter-spacing: .1em;
+            color: var(--r);
             font-weight: 700;
-            margin-bottom: 0.4rem;
+            margin-bottom: .3rem
         }
 
-        .punishment-text {
-            font-size: 0.95rem;
+        .pm {
+            font-size: .86rem;
             color: #fca5a5;
-            line-height: 1.5;
+            line-height: 1.5
         }
 
-        /* PROGRESS BAR */
-        .progress-section {
-            padding: 1.5rem 2rem 0;
+        /* PAGES */
+        .page {
+            display: none;
+            padding: 1.25rem;
+            max-width: 1080px;
+            margin: 0 auto
         }
 
-        .progress-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.5rem;
+        .page.active {
+            display: block
         }
 
-        .progress-meta span {
-            font-size: 0.8rem;
-            color: var(--muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .progress-track {
-            height: 6px;
-            background: var(--surface2);
-            border-radius: 3px;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--green);
-            border-radius: 3px;
-            transition: width 0.6s ease;
-        }
-
-        /* MAIN GRID */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 1.5rem;
-            padding: 1.5rem 2rem;
-            max-width: 1200px;
-        }
-
-        @media (max-width: 900px) {
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* DAILY TASKS */
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-        }
-
-        .section-header h3 {
-            font-size: 0.75rem;
+        /* COMMON */
+        .stitle {
+            font-size: .68rem;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
+            letter-spacing: .12em;
+            color: var(--mu);
             font-weight: 500;
+            margin-bottom: .7rem;
+            display: flex;
+            align-items: center;
+            gap: .5rem
         }
 
-        .section-header .line {
+        .stitle::after {
+            content: '';
             flex: 1;
             height: 1px;
-            background: var(--border);
+            background: var(--b1)
         }
 
-        .habit-group {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            overflow: hidden;
+        .card {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 11px;
+            margin-bottom: 1rem
         }
 
-        .habit-group-header {
-            padding: 1rem 1.25rem;
-            border-bottom: 1px solid var(--border);
+        .ch {
+            padding: .9rem 1.2rem;
+            border-bottom: 1px solid var(--b1);
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: .7rem
         }
 
-        .habit-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.95rem;
-            flex-shrink: 0;
+        .ct {
+            font-size: .9rem;
+            font-weight: 700
         }
 
-        .habit-group-title {
-            font-size: 1rem;
-            font-weight: 700;
-            letter-spacing: -0.01em;
+        .cs {
+            font-size: .72rem;
+            color: var(--mu);
+            margin-top: 1px
         }
 
-        .habit-group-sub {
-            font-size: 0.75rem;
-            color: var(--muted);
-            margin-left: auto;
+        .cb {
+            padding: 1.2rem
         }
 
-        .habit-group-progress {
-            margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .mini-dots {
-            display: flex;
-            gap: 3px;
-        }
-
-        .mini-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--border2);
-            transition: background 0.3s;
-        }
-
-        .mini-dot.done {
-            background: var(--green);
-        }
-
-        .task-item {
-            padding: 0.85rem 1.25rem;
-            border-bottom: 1px solid var(--border);
+        /* TASK ROW */
+        .tr {
             display: flex;
             align-items: flex-start;
-            gap: 0.85rem;
+            gap: .7rem;
+            padding: .7rem 1.2rem;
+            border-bottom: 1px solid var(--b1);
             cursor: pointer;
-            transition: background 0.15s;
+            transition: background .12s;
+            user-select: none
         }
 
-        .task-item:last-child {
-            border-bottom: none;
+        .tr:last-child {
+            border-bottom: none
         }
 
-        .task-item:hover {
-            background: var(--surface2);
+        .tr:hover {
+            background: var(--s2)
         }
 
-        .task-item.optional {
-            opacity: 0.7;
+        .tr.done .tl {
+            text-decoration: line-through;
+            color: var(--mu)
         }
 
-        .custom-check {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
-            border: 1.5px solid var(--border2);
+        .chk {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--b2);
+            border-radius: 5px;
             flex-shrink: 0;
             margin-top: 1px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
-            pointer-events: none;
+            transition: all .15s;
+            pointer-events: none
         }
 
-        .task-item.checked .custom-check {
-            background: var(--green);
-            border-color: var(--green);
+        .tr.done .chk {
+            background: var(--g);
+            border-color: var(--g)
         }
 
-        .check-mark {
+        .cm {
             display: none;
-            width: 10px;
-            height: 7px;
-            position: relative;
+            width: 8px;
+            height: 5px;
+            border-left: 2px solid #000;
+            border-bottom: 2px solid #000;
+            transform: rotate(-45deg) translate(1px, -1px)
         }
 
-        .check-mark::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 3px;
-            width: 4px;
-            height: 2px;
-            background: #000;
-            transform: rotate(45deg);
-            transform-origin: right bottom;
+        .tr.done .cm {
+            display: block
         }
 
-        .check-mark::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            width: 7px;
-            height: 2px;
-            background: #000;
-            transform: rotate(-45deg);
-            transform-origin: right bottom;
-        }
-
-        .task-item.checked .check-mark {
-            display: block;
-        }
-
-        .task-item.checked .task-name {
-            color: var(--muted);
-            text-decoration: line-through;
-        }
-
-        .task-name {
-            font-size: 0.9rem;
+        .tl {
+            font-size: .84rem;
             font-weight: 500;
-            color: var(--text);
-            line-height: 1.4;
-            transition: color 0.2s;
+            line-height: 1.4
         }
 
-        .task-note {
-            font-size: 0.75rem;
-            color: var(--muted);
+        .tn {
+            font-size: .7rem;
+            color: var(--mu);
             margin-top: 2px;
-            line-height: 1.5;
+            line-height: 1.4
         }
 
-        .optional-badge {
-            font-size: 0.6rem;
-            background: var(--surface2);
-            border: 1px solid var(--border2);
-            border-radius: 4px;
-            padding: 1px 5px;
-            color: var(--muted);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            flex-shrink: 0;
-            margin-top: 3px;
+        /* PROGRESS BAR */
+        .pb {
+            background: var(--s2);
+            border-radius: 3px;
+            height: 5px;
+            overflow: hidden;
+            margin: .4rem 0
         }
 
-        /* DAY COMPLETE STATE */
-        .day-complete-banner {
-            background: var(--green-bg);
-            border: 1px solid var(--green-dim);
-            border-radius: 12px;
-            padding: 1.5rem;
-            text-align: center;
-            display: none;
-            margin-bottom: 1rem;
+        .pbf {
+            height: 100%;
+            border-radius: 3px;
+            transition: width .5s
         }
 
-        .day-complete-banner h2 {
+        /* METRICS */
+        .mgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-bottom: 1rem
+        }
+
+        .mc {
+            background: var(--s2);
+            border-radius: 8px;
+            padding: .8rem .95rem;
+            border: 1px solid var(--b1)
+        }
+
+        .mv {
+            font-family: 'JetBrains Mono', monospace;
             font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--green);
-            margin-bottom: 0.3rem;
+            font-weight: 700;
+            line-height: 1
         }
 
-        .day-complete-banner p {
-            color: #86efac;
-            font-size: 0.85rem;
-        }
-
-        /* RIGHT PANEL */
-        .right-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .panel-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-        }
-
-        .panel-card h4 {
-            font-size: 0.7rem;
+        .ml {
+            font-size: .63rem;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            font-weight: 500;
+            letter-spacing: .06em;
+            color: var(--mu);
+            margin-top: .25rem
+        }
+
+        /* SUB TABS */
+        .stabs {
+            display: flex;
+            gap: 4px;
             margin-bottom: 1rem;
+            flex-wrap: wrap
         }
 
-        /* STREAK */
-        .streak-display {
+        .stab {
+            padding: .32rem .8rem;
+            border-radius: 6px;
+            border: 1px solid var(--b2);
+            background: transparent;
+            color: var(--mu);
+            font-family: 'Syne', sans-serif;
+            font-size: .76rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .15s
+        }
+
+        .stab.active {
+            background: var(--s2);
+            color: var(--text);
+            font-weight: 700
+        }
+
+        .spanel {
+            display: none
+        }
+
+        .spanel.active {
+            display: block
+        }
+
+        /* VIDEO BOXES */
+        .vgrid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: .5rem 0
+        }
+
+        .vb {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            border: 1px solid var(--b2);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .58rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--mu);
+            cursor: pointer;
+            transition: all .15s
+        }
+
+        .vb:hover {
+            border-color: var(--gdim)
+        }
+
+        .vb.w {
+            background: var(--g);
+            border-color: var(--g);
+            color: #000;
+            font-weight: 700
+        }
+
+        .vb.k {
+            background: var(--blbg);
+            border-color: var(--bl);
+            color: var(--bl)
+        }
+
+        .vb.pr {
+            background: var(--abg);
+            border-color: var(--amb);
+            color: var(--amb)
+        }
+
+        /* CHAPTER */
+        .chrow {
+            padding: .9rem 1.2rem;
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .chrow:last-child {
+            border-bottom: none
+        }
+
+        .chtop {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: .4rem
+        }
+
+        .chn {
+            font-size: .86rem;
+            font-weight: 700
+        }
+
+        .chm {
+            font-size: .68rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--mu)
+        }
+
+        /* MODULE CHIPS */
+        .mods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: .5rem
+        }
+
+        .mod {
+            padding: .32rem .7rem;
+            border-radius: 5px;
+            border: 1px solid var(--b2);
+            background: var(--bg);
+            font-size: .73rem;
+            cursor: pointer;
+            transition: all .15s;
+            color: var(--mu);
+            font-weight: 500
+        }
+
+        .mod:hover {
+            border-color: var(--gdim);
+            color: var(--text)
+        }
+
+        .mod.done {
+            background: var(--gbg);
+            border-color: var(--gdim);
+            color: var(--g)
+        }
+
+        .mod.inprog {
+            background: var(--abg);
+            border-color: #854d0e;
+            color: var(--amb)
+        }
+
+        /* BADGES */
+        .badge {
+            font-size: .6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            border-radius: 4px;
+            padding: 2px 6px
+        }
+
+        .bg {
+            background: var(--gbg);
+            color: var(--g);
+            border: 1px solid var(--gdim)
+        }
+
+        .ba {
+            background: var(--abg);
+            color: var(--amb);
+            border: 1px solid #854d0e
+        }
+
+        .bb {
+            background: var(--blbg);
+            color: var(--bl);
+            border: 1px solid #1e3a6e
+        }
+
+        .br {
+            background: var(--rbg);
+            color: var(--r);
+            border: 1px solid var(--rdim)
+        }
+
+        .bp2 {
+            background: var(--pubg);
+            color: var(--pu);
+            border: 1px solid #4c1d95
+        }
+
+        /* FREELANCE STEPS */
+        .srow {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            padding: .7rem 1.2rem;
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .srow:last-child {
+            border-bottom: none
+        }
+
+        .snum {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .7rem;
+            color: var(--mu);
+            width: 18px;
+            flex-shrink: 0
+        }
+
+        .sinp {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .83rem;
+            outline: none;
+            min-width: 0
+        }
+
+        .sinp::placeholder {
+            color: var(--mu2)
+        }
+
+        .schk {
+            width: 18px;
+            height: 18px;
+            border: 1.5px solid var(--b2);
+            border-radius: 5px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .15s
+        }
+
+        .schk.done {
+            background: var(--g);
+            border-color: var(--g)
+        }
+
+        /* EXERCISE INPUTS */
+        .irow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .65rem 1.2rem;
+            border-bottom: 1px solid var(--b1)
+        }
+
+        .irow:last-child {
+            border-bottom: none
+        }
+
+        .ilbl {
+            font-size: .84rem;
+            font-weight: 500
+        }
+
+        .isub {
+            font-size: .68rem;
+            color: var(--mu);
+            margin-top: 2px
+        }
+
+        .ni {
+            background: var(--bg);
+            border: 1px solid var(--b2);
+            border-radius: 6px;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: .88rem;
+            padding: .4rem .65rem;
+            width: 88px;
+            outline: none;
+            transition: border-color .2s;
+            text-align: right
+        }
+
+        .ni:focus {
+            border-color: var(--g)
+        }
+
+        /* TWO COL */
+        .tcol {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem
+        }
+
+        @media(max-width:680px) {
+            .tcol {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* NOTE CARD */
+        .nc {
+            background: var(--abg);
+            border: 1px solid #854d0e;
+            border-radius: 7px;
+            padding: .7rem 1rem;
+            font-size: .76rem;
+            color: #fcd34d;
+            line-height: 1.5;
+            margin-bottom: 1rem
+        }
+
+        /* MODAL */
+        .mov {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .75);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem
+        }
+
+        .mov.open {
+            display: flex
+        }
+
+        .mo {
+            background: var(--s1);
+            border: 1px solid var(--b2);
+            border-radius: 13px;
+            padding: 1.5rem;
+            width: 100%;
+            max-width: 400px;
+            max-height: 82vh;
+            overflow-y: auto
+        }
+
+        .mo h3 {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 1rem
+        }
+
+        .mi {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--b2);
+            border-radius: 6px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .83rem;
+            padding: .58rem .78rem;
+            outline: none;
+            margin-bottom: .45rem;
+            transition: border-color .2s
+        }
+
+        .mi:focus {
+            border-color: var(--g)
+        }
+
+        .ma {
+            display: flex;
+            gap: .5rem;
+            margin-top: 1rem
+        }
+
+        .bs {
+            flex: 1;
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            border-radius: 7px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .8rem;
+            font-weight: 600;
+            padding: .58rem;
+            cursor: pointer;
+            transition: background .15s
+        }
+
+        .bs:hover {
+            background: var(--b2)
+        }
+
+        .bd {
+            background: var(--rbg);
+            border-color: var(--rdim);
+            color: var(--r)
+        }
+
+        .ter {
+            display: flex;
+            align-items: center;
+            gap: .45rem;
+            margin-bottom: .4rem
+        }
+
+        .ter input {
+            flex: 1
+        }
+
+        .delb {
+            background: transparent;
+            border: none;
+            color: var(--mu);
+            cursor: pointer;
+            font-size: .95rem;
+            padding: .15rem .35rem;
+            border-radius: 3px;
+            transition: color .15s;
+            line-height: 1
+        }
+
+        .delb:hover {
+            color: var(--r)
+        }
+
+        .smbtn {
+            background: transparent;
+            border: 1px solid var(--b2);
+            border-radius: 5px;
+            color: var(--mu);
+            font-family: 'Syne', sans-serif;
+            font-size: .7rem;
+            padding: .22rem .55rem;
+            cursor: pointer;
+            transition: all .15s
+        }
+
+        .smbtn:hover {
+            color: var(--text);
+            border-color: var(--b2)
+        }
+
+        .edbtn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid var(--b2);
+            border-radius: 5px;
+            color: var(--mu);
+            font-family: 'Syne', sans-serif;
+            font-size: .7rem;
+            padding: .22rem .55rem;
+            cursor: pointer;
+            transition: all .15s
+        }
+
+        .edbtn:hover {
+            border-color: var(--amb);
+            color: var(--amb)
+        }
+
+        /* NIGHT LOG */
+        .nta {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--b2);
+            border-radius: 7px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .8rem;
+            padding: .7rem;
+            resize: vertical;
+            min-height: 85px;
+            outline: none;
+            line-height: 1.6;
+            transition: border-color .2s
+        }
+
+        .nta:focus {
+            border-color: var(--gdim)
+        }
+
+        .nta::placeholder {
+            color: var(--mu2)
+        }
+
+        .svbtn {
+            width: 100%;
+            background: var(--s2);
+            border: 1px solid var(--b2);
+            border-radius: 7px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: .76rem;
+            font-weight: 600;
+            padding: .52rem;
+            cursor: pointer;
+            margin-top: .45rem;
+            transition: background .15s;
+            letter-spacing: .02em
+        }
+
+        .svbtn:hover {
+            background: var(--b2)
+        }
+
+        /* PLAN CARDS */
+        .pcards {
+            display: flex;
+            gap: .75rem;
+            margin-bottom: 1rem
+        }
+
+        .pcard {
+            flex: 1;
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 10px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all .2s;
+            text-align: center
+        }
+
+        .pcard.sel {
+            border-color: var(--g);
+            background: var(--gbg)
+        }
+
+        .pcard h4 {
+            font-size: .85rem;
+            font-weight: 700;
+            margin-bottom: 4px
+        }
+
+        .pcard p {
+            font-size: .68rem;
+            color: var(--mu);
+            line-height: 1.4
+        }
+
+        /* STREAK DISPLAY */
+        .strk {
             text-align: center;
-            padding: 0.5rem 0;
+            padding: .5rem 0
         }
 
-        .streak-num {
+        .sv {
             font-family: 'JetBrains Mono', monospace;
             font-size: 3rem;
             font-weight: 700;
-            color: var(--amber);
-            line-height: 1;
+            color: var(--amb);
+            line-height: 1
         }
 
-        .streak-label {
-            font-size: 0.75rem;
-            color: var(--muted);
-            margin-top: 0.25rem;
+        .sl {
+            font-size: .72rem;
+            color: var(--mu);
+            margin-top: .25rem
         }
 
-        .streak-meta {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .streak-stat {
-            text-align: center;
-        }
-
-        .streak-stat .val {
+        /* EARNINGS */
+        .earns {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
+            font-size: 2rem;
             font-weight: 700;
+            color: var(--g);
+            line-height: 1
         }
 
-        .streak-stat .lbl {
-            font-size: 0.65rem;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* 90-DAY GRID */
-        .day-grid {
-            display: grid;
-            grid-template-columns: repeat(10, 1fr);
-            gap: 4px;
-        }
-
-        .day-cell {
-            aspect-ratio: 1;
-            border-radius: 4px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            position: relative;
-            cursor: default;
-            transition: transform 0.1s;
-        }
-
-        .day-cell:hover {
-            transform: scale(1.2);
-            z-index: 10;
-        }
-
-        .day-cell.complete {
-            background: var(--green);
-            border-color: var(--green);
-        }
-
-        .day-cell.partial {
-            background: #854d0e;
-            border-color: var(--amber);
-        }
-
-        .day-cell.missed {
-            background: var(--red-dim);
-            border-color: var(--red);
-        }
-
-        .day-cell.today {
-            border: 2px solid var(--text);
-        }
-
-        .day-cell.future {
-            opacity: 0.3;
-        }
-
-        /* TODAY NOTES */
-        .night-log {
-            width: 100%;
-            background: var(--bg);
-            border: 1px solid var(--border2);
-            border-radius: 8px;
-            color: var(--text);
-            font-family: 'Syne', sans-serif;
-            font-size: 0.85rem;
-            padding: 0.75rem;
-            resize: vertical;
-            min-height: 100px;
-            outline: none;
-            line-height: 1.6;
-            transition: border-color 0.2s;
-        }
-
-        .night-log:focus {
-            border-color: var(--green-dim);
-        }
-
-        .night-log::placeholder {
-            color: var(--muted2);
-        }
-
-        .save-log-btn {
-            width: 100%;
-            margin-top: 0.5rem;
-            background: var(--surface2);
-            border: 1px solid var(--border2);
-            border-radius: 8px;
-            color: var(--text);
-            font-family: 'Syne', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.6rem;
-            cursor: pointer;
-            transition: background 0.2s;
-            letter-spacing: 0.03em;
-        }
-
-        .save-log-btn:hover {
-            background: var(--border);
-        }
-
-        /* PUNISHMENTS LIST */
-        .punishment-list {
-            list-style: none;
-        }
-
-        .punishment-list li {
-            padding: 0.6rem 0;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.8rem;
-            display: flex;
-            gap: 0.5rem;
-            line-height: 1.5;
-            color: var(--muted);
-        }
-
-        .punishment-list li:last-child {
-            border-bottom: none;
-        }
-
-        .punishment-list .p-trigger {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--red);
-            background: var(--red-bg);
-            border: 1px solid var(--red-dim);
-            border-radius: 4px;
-            padding: 1px 5px;
-            flex-shrink: 0;
-            height: fit-content;
-            margin-top: 2px;
-        }
-
-        /* RESET BTN */
-        .reset-btn {
-            background: transparent;
-            border: 1px solid var(--border2);
-            border-radius: 6px;
-            color: var(--muted);
-            font-family: 'Syne', sans-serif;
-            font-size: 0.75rem;
-            padding: 0.4rem 0.8rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .reset-btn:hover {
-            border-color: var(--red);
-            color: var(--red);
-        }
-
-        .header-actions {
+        .ent-row {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            flex-wrap: wrap;
+            gap: .6rem;
+            padding: .55rem 1.2rem;
+            border-bottom: 1px solid var(--b1);
+            font-size: .8rem
         }
 
-        .today-date {
+        .ent-row:last-child {
+            border-bottom: none
+        }
+
+        /* DASH GRID */
+        .dgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 9px;
+            margin-bottom: 1.25rem
+        }
+
+        .ds {
+            background: var(--s1);
+            border: 1px solid var(--b1);
+            border-radius: 10px;
+            padding: .9rem 1rem
+        }
+
+        .dsv {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--muted);
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1
+        }
+
+        .dsl {
+            font-size: .62rem;
+            color: var(--mu);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            margin-top: 4px
+        }
+
+        /* PHASE SECTION */
+        .psec {
+            margin-bottom: 1.1rem
+        }
+
+        .plbl {
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--mu);
+            margin-bottom: .45rem;
+            padding-bottom: .45rem;
+            border-bottom: 1px solid var(--b1)
+        }
+
+        /* RESET */
+        .rstlnk {
+            background: transparent;
+            border: none;
+            color: var(--mu);
+            font-family: 'Syne', sans-serif;
+            font-size: .7rem;
+            cursor: pointer;
+            text-decoration: underline
+        }
+
+        .rstlnk:hover {
+            color: var(--r)
+        }
+
+        /* ICON CIRCLE */
+        .ic {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .88rem;
+            flex-shrink: 0
+        }
+
+        .goal-section {
+            margin-bottom: .75rem
+        }
+
+        .goal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: .35rem
+        }
+
+        .goal-lbl {
+            font-size: .8rem;
+            font-weight: 600
+        }
+
+        .goal-pct {
+            font-size: .78rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--mu)
         }
     </style>
 </head>
 
 <body>
 
-    <!-- SETUP SCREEN -->
-    <div id="setup-screen">
-        <div class="setup-box">
-            <h1>90-Day<br>Discipline</h1>
-            <p style="margin-top:0.5rem;">Pick your start date. Every day you open this, it knows exactly where you are
-                and what you owe.</p>
-            <label for="start-date">Challenge start date</label>
-            <input type="date" id="start-date">
-            <button class="btn-start" onclick="startChallenge()">Lock it in →</button>
+    <!-- SETUP -->
+    <div id="setup">
+        <div class="sc">
+            <h1>Command<br>Center</h1>
+            <p>Your 90-day operating system. Every goal, every day, all in one place.</p>
+            <div class="fl"><label>Challenge start date</label><input type="date" class="fi" id="sd"></div>
+            <div class="fl">
+                <label>Web dev path</label>
+                <div class="rg">
+                    <div class="ro sel" id="ra" onclick="selectPlan('A')">
+                        <h4>Plan A</h4>
+                        <p>PH Level 2<br>(if purchased by Apr 24)</p>
+                    </div>
+                    <div class="ro" id="rb" onclick="selectPlan('B')">
+                        <h4>Plan B</h4>
+                        <p>Udemy MERN<br>(100hr course)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="fl"><label>Your name (optional)</label><input type="text" class="fi" id="uname"
+                    placeholder="Sir"></div>
+            <button class="bp" onclick="startApp()">Start →</button>
         </div>
     </div>
 
-    <!-- MAIN APP -->
+    <!-- APP -->
     <div id="app">
-
-        <!-- HEADER -->
-        <div class="header">
-            <div class="header-left">
-                <h2>90-Day Discipline Tracker</h2>
-                <h1 id="header-day-title">Day 1 of 90</h1>
-            </div>
-            <div class="header-actions">
-                <span class="today-date" id="today-date-display"></span>
-                <div class="stat-pill">
-                    <div class="val" id="stat-done">0</div>
-                    <div class="lbl">Done</div>
-                </div>
-                <div class="stat-pill">
-                    <div class="val" id="stat-streak" style="color:var(--amber)">0</div>
-                    <div class="lbl">Streak</div>
-                </div>
-                <div class="phase-tag" id="phase-tag">Phase 1</div>
-                <button class="reset-btn" onclick="confirmReset()">Reset</button>
+        <!-- TOPBAR -->
+        <div class="topbar">
+            <div class="brand">CC<span>.</span></div>
+            <button class="ntab active" onclick="goPage('dash',this)">Dashboard</button>
+            <button class="ntab" onclick="goPage('acad',this)">Academics</button>
+            <button class="ntab" onclick="goPage('webdev',this)">Web Dev</button>
+            <button class="ntab" onclick="goPage('free',this)">Freelancing</button>
+            <button class="ntab" onclick="goPage('exer',this)">Exercise</button>
+            <button class="ntab" onclick="goPage('habit',this)">Habits</button>
+            <div class="topbar-end">
+                <span class="dbadge" id="daybadge">Day 1</span>
+                <button class="rstlnk" onclick="confirmReset()">Reset</button>
             </div>
         </div>
 
         <!-- PUNISHMENT BANNER -->
-        <div id="punishment-banner">
-            <div class="punishment-title">⚠ Yesterday's punishment — complete before anything else</div>
-            <div class="punishment-text" id="punishment-text"></div>
+        <div id="punbanner">
+            <div class="pt">⚠ Punishment active — do this first</div>
+            <div class="pm" id="punmsg"></div>
         </div>
 
-        <!-- PROGRESS -->
-        <div class="progress-section">
-            <div class="progress-meta">
-                <span id="progress-label">Day 1 / 90</span>
-                <span id="progress-pct">1%</span>
+        <!-- DASHBOARD -->
+        <div class="page active" id="page-dash">
+            <div class="dgrid" id="dashstats"></div>
+
+            <!-- Today Focus -->
+            <div class="stitle">today's focus</div>
+            <div class="card" style="margin-bottom:1rem">
+                <div class="cb" id="focus-card"
+                    style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem">
+                    <div>
+                        <div
+                            style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.35rem">
+                            Study target</div>
+                        <div style="font-size:.88rem;font-weight:700" id="fc-study">—</div>
+                        <div style="font-size:.7rem;color:var(--mu);margin-top:2px" id="fc-study-sub"></div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.35rem">
+                            Coding focus</div>
+                        <div style="font-size:.88rem;font-weight:700" id="fc-code">JS Fundamentals</div>
+                        <div style="font-size:.7rem;color:var(--mu);margin-top:2px" id="fc-code-sub">Close-and-rewrite ·
+                            No AI · Pomodoro 50/10</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.35rem">
+                            Exercise target</div>
+                        <div style="font-size:.88rem;font-weight:700" id="fc-ex">—</div>
+                        <div style="font-size:.7rem;color:var(--mu);margin-top:2px">Before shower · Log in Exercise tab
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="progress-track">
-                <div class="progress-fill" id="progress-fill" style="width:1%"></div>
+
+            <!-- Daily Tasks -->
+            <div class="stitle">
+                daily tasks
+                <button class="edbtn" onclick="openEditTasks()">Edit tasks</button>
+            </div>
+            <div class="card" id="task-list"></div>
+
+            <!-- Night Log -->
+            <div class="stitle" style="margin-top:1.25rem">night log</div>
+            <div class="card">
+                <div class="ch">
+                    <div class="ic" style="background:#0a1200">🌙</div>
+                    <div>
+                        <div class="ct">5-Min Night Log</div>
+                        <div class="cs">3 wins. 1 tomorrow task. Nothing else.</div>
+                    </div>
+                </div>
+                <div class="cb">
+                    <textarea class="nta" id="nightlog"
+                        placeholder="3 things done today...&#10;Tomorrow's 1 task...&#10;(5 lines max. Zero planning beyond tomorrow.)"></textarea>
+                    <button class="svbtn" onclick="saveLog()">Save log</button>
+                </div>
             </div>
         </div>
 
-        <!-- MAIN GRID -->
-        <div class="main-grid">
+        <!-- ACADEMICS -->
+        <div class="page" id="page-acad">
+            <div class="stabs" id="acad-tabs">
+                <button class="stab active" onclick="acadTab('bm',this)">Business Math</button>
+                <button class="stab" onclick="acadTab('ma',this)">Mgmt Accounting</button>
+                <button class="stab" onclick="acadTab('st',this)">Statistics</button>
+                <button class="stab" onclick="acadTab('tax',this)">Taxation</button>
+                <button class="stab" onclick="acadTab('y4',this)">4th Year</button>
+            </div>
 
-            <!-- LEFT: TASKS -->
-            <div>
-                <div class="day-complete-banner" id="day-complete-banner">
-                    <h2>Day Complete.</h2>
-                    <p>Log your 5-min night note below. Tomorrow you show up again.</p>
+            <!-- BM -->
+            <div class="spanel active" id="sp-bm">
+                <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1rem">
+                    <span class="badge bg">Exam: September</span>
+                    <span id="bm-overall" class="badge bb">0% complete</span>
                 </div>
-
-                <!-- Exercise -->
-                <div class="habit-group" id="group-exercise">
-                    <div class="habit-group-header">
-                        <div class="habit-icon" style="background:#0a1f10;">💪</div>
-                        <div>
-                            <div class="habit-group-title">Exercise</div>
-                            <div class="task-note" style="margin-top:2px">Morning block · Before phone</div>
-                        </div>
-                        <div class="habit-group-progress" style="margin-left:auto">
-                            <div class="mini-dots" id="dots-exercise"></div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="exercise" data-id="e1" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name">No phone for 30 min after waking</div>
-                            <div class="task-note">Phone face-down. Water first. This is the hardest one on day 1.</div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="exercise" data-id="e2" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name" id="exercise-label">Push-ups (Phase 1: 3 × 10)</div>
-                            <div class="task-note" id="exercise-note">Standard form. Full range. Count every rep
-                                honestly.</div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="exercise" data-id="e3" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name" id="extra-exercise-label">Plank hold (30 sec)</div>
-                            <div class="task-note" id="extra-exercise-note">Core tight. Hips level. Breathe.</div>
-                        </div>
+                <div class="goal-section">
+                    <div class="goal-top"><span class="goal-lbl">Business Math overall</span><span class="goal-pct"
+                            id="bm-pct">0%</span></div>
+                    <div class="pb">
+                        <div class="pbf" id="bm-bar" style="width:0%;background:var(--g)"></div>
                     </div>
                 </div>
+                <div class="card" id="bm-chapters"></div>
+            </div>
 
-                <!-- Study -->
-                <div class="habit-group" id="group-study">
-                    <div class="habit-group-header">
-                        <div class="habit-icon" style="background:#0a0f1a;">📐</div>
-                        <div>
-                            <div class="habit-group-title">BBA Study</div>
-                            <div class="task-note" style="margin-top:2px">Before the day eats your time</div>
-                        </div>
-                        <div class="habit-group-progress" style="margin-left:auto">
-                            <div class="mini-dots" id="dots-study"></div>
-                        </div>
+            <!-- MA -->
+            <div class="spanel" id="sp-ma">
+                <div class="nc">📌 Course purchase planned May–June. Until then: 4–5 YouTube videos per chapter to build
+                    basics. Video counts are adjustable — click the pencil next to any chapter.</div>
+                <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1rem">
+                    <span class="badge ba">Exam: Oct–Nov</span>
+                    <span id="ma-overall" class="badge bb">0% complete</span>
+                </div>
+                <div class="goal-section">
+                    <div class="goal-top"><span class="goal-lbl">Management Accounting overall</span><span
+                            class="goal-pct" id="ma-pct">0%</span></div>
+                    <div class="pb">
+                        <div class="pbf" id="ma-bar" style="width:0%;background:var(--bl)"></div>
                     </div>
-                    <div class="task-item" data-group="study" data-id="s1" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name" id="study-subject-label">Study block done (1.5 hrs)</div>
-                            <div class="task-note" id="study-subject-note">Phase 1: Business Math. Problems, not just
-                                reading. Chapters 1–2 this week.</div>
-                        </div>
+                </div>
+                <div class="card" id="ma-chapters"></div>
+            </div>
+
+            <!-- ST -->
+            <div class="spanel" id="sp-st">
+                <div class="nc">📌 Course purchase planned May–June. Chapters marked 🟦 are already known — focus on
+                    deep revision and practice, not first-time learning.</div>
+                <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:1rem">
+                    <span class="badge ba">Exam: Oct–Nov</span>
+                    <span id="st-overall" class="badge bb">0% complete</span>
+                </div>
+                <div class="goal-section">
+                    <div class="goal-top"><span class="goal-lbl">Business Statistics overall</span><span
+                            class="goal-pct" id="st-pct">0%</span></div>
+                    <div class="pb">
+                        <div class="pbf" id="st-bar" style="width:0%;background:var(--pu)"></div>
                     </div>
-                    <div class="task-item" data-group="study" data-id="s2" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name">5 vocab words read and used</div>
-                            <div class="task-note">Read during morning routine. Write one sentence each. Anywhere —
-                                phone notes is fine.</div>
+                </div>
+                <div class="card" id="st-chapters"></div>
+            </div>
+
+            <!-- TAX -->
+            <div class="spanel" id="sp-tax">
+                <div class="nc">📌 Start Taxation only after course purchase. Begin 2–3 months before exam. Do not touch
+                    this before other subjects are done.</div>
+                <div style="display:flex;align-items:center;gap:.65rem;margin-bottom:.75rem" }><span
+                        class="badge ba">Exam: Oct–Nov</span><span class="badge br">Not started</span></div>
+                <div class="card">
+                    <div class="ch">
+                        <div class="ct">Taxation in Bangladesh</div>
+                        <div class="cs" style="margin-left:auto">Start: after course purchase</div>
+                    </div>
+                    <div class="cb">
+                        <div id="tax-status" style="color:var(--mu);font-size:.84rem;margin-bottom:1rem">Course not
+                            purchased yet. Check back when you have the course and know the chapter list.</div>
+                        <div
+                            style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.5rem">
+                            Mark status</div>
+                        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+                            <button class="smbtn" onclick="setTaxStatus('waiting')">Waiting for course</button>
+                            <button class="smbtn" onclick="setTaxStatus('purchased')">Course purchased</button>
+                            <button class="smbtn" onclick="setTaxStatus('inprogress')">In progress</button>
+                            <button class="smbtn" onclick="setTaxStatus('done')">Done</button>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Coding -->
-                <div class="habit-group" id="group-coding">
-                    <div class="habit-group-header">
-                        <div class="habit-icon" style="background:#130a1f;">💻</div>
+            <!-- 4TH YEAR -->
+            <div class="spanel" id="sp-y4">
+                <div class="nc">📌 4th year subjects listed below. Click subject name to toggle done/in-progress. Math
+                    subjects: Investment, Financial, Project Management — target A+. Theory subjects editable.</div>
+                <div class="card" id="y4-list"></div>
+                <button class="smbtn" onclick="openEditY4()" style="margin-top:.5rem">Edit subject list</button>
+            </div>
+        </div>
+
+        <!-- WEB DEV -->
+        <div class="page" id="page-webdev">
+            <div class="stitle">active plan</div>
+            <div class="pcards">
+                <div class="pcard" id="wpa" onclick="setWebPlan('A')">
+                    <h4>Plan A — PH Level 2</h4>
+                    <p>Programming Hero structured course + AI automation</p>
+                </div>
+                <div class="pcard" id="wpb" onclick="setWebPlan('B')">
+                    <h4>Plan B — Udemy MERN</h4>
+                    <p>100-hour self-paced full-stack course</p>
+                </div>
+            </div>
+
+            <div id="wd-content"></div>
+
+            <!-- Daily session log -->
+            <div class="stitle" style="margin-top:1.25rem">today's session</div>
+            <div class="card">
+                <div class="ch">
+                    <div class="ic" style="background:var(--pubg)">💻</div>
+                    <div>
+                        <div class="ct">Coding Session Log</div>
+                        <div class="cs">What did you work on today?</div>
+                    </div>
+                </div>
+                <div class="cb">
+                    <div class="irow" style="border-bottom:1px solid var(--b1)">
                         <div>
-                            <div class="habit-group-title">Web Dev</div>
-                            <div class="task-note" style="margin-top:2px">Close-and-rewrite · No AI during practice
+                            <div class="ilbl">Session done</div>
+                            <div class="isub">Timer was on. Phone was out of room.</div>
+                        </div>
+                        <div id="sess-chk" class="schk" onclick="toggleSess(this)"
+                            style="width:22px;height:22px;border-radius:6px"></div>
+                    </div>
+                    <div style="padding:.8rem 1.2rem">
+                        <div
+                            style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.4rem">
+                            What I worked on / what I can explain</div>
+                        <textarea class="nta" id="sess-note" style="min-height:70px"
+                            placeholder="Today I learned... I can explain this by..."></textarea>
+                        <button class="svbtn" onclick="saveSessNote()">Save note</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FREELANCING -->
+        <div class="page" id="page-free">
+            <div class="stitle">earning goal</div>
+            <div class="card" style="margin-bottom:1rem">
+                <div class="cb">
+                    <div style="display:flex;align-items:flex-end;gap:1rem;margin-bottom:1rem">
+                        <div>
+                            <div
+                                style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.25rem">
+                                Total earned</div>
+                            <div class="earns" id="total-earned">$0</div>
+                        </div>
+                        <div style="flex:1">
+                            <div
+                                style="font-size:.65rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:.25rem">
+                                Goal: $5,000 by Dec 31 2026</div>
+                            <div class="pb" style="height:8px">
+                                <div class="pbf" id="earn-bar" style="width:0%;background:var(--g)"></div>
+                            </div>
+                            <div style="font-size:.68rem;color:var(--mu);margin-top:.25rem" id="earn-pct-lbl">$0 /
+                                $5,000 — 0%</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:.6rem;align-items:center">
+                        <input type="number" class="ni" id="earn-inp" placeholder="0.00" step="0.01" min="0">
+                        <input type="text" class="fi" id="earn-src" placeholder="Source (e.g. Fiverr - logo)"
+                            style="flex:1">
+                        <button class="bs" onclick="logEarning()"
+                            style="white-space:nowrap;padding:.45rem .9rem;font-size:.78rem">+ Log</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stitle">daily 5 actions
+                <button class="edbtn" onclick="openEditSteps()">Edit steps</button>
+            </div>
+            <div class="card" id="free-steps"></div>
+
+            <div class="stitle" style="margin-top:1.25rem">platform status</div>
+            <div class="tcol">
+                <div class="card">
+                    <div class="ch">
+                        <div class="ic" style="background:#061a00">🟢</div>
+                        <div>
+                            <div class="ct">Fiverr</div>
+                            <div class="cs">ashikahmed193</div>
+                        </div>
+                    </div>
+                    <div class="cb">
+                        <div id="fiv-status" style="margin-bottom:.75rem">
+                            <div class="goal-section">
+                                <div class="goal-top"><span class="goal-lbl">Profile strength</span><span
+                                        class="goal-pct" id="fiv-str">—</span></div>
+                                <div class="pb">
+                                    <div class="pbf" id="fiv-bar" style="width:0%;background:var(--g)"></div>
+                                </div>
                             </div>
                         </div>
-                        <div class="habit-group-progress" style="margin-left:auto">
-                            <div class="mini-dots" id="dots-coding"></div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="coding" data-id="c1" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name" id="coding-label">Coding session done (1 hr focused)</div>
-                            <div class="task-note" id="coding-note">Timer on. Phone out of room. Pomodoro 50/10. JS
-                                fundamentals this phase.</div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="coding" data-id="c2" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name">Could explain what I coded today</div>
-                            <div class="task-note">Pause and explain rule. Say it out loud or write it. If you can't
-                                explain it, you didn't learn it.</div>
-                        </div>
+                        <input type="range" id="fiv-range" min="0" max="100" value="0" oninput="updatePlatStat('fiv')"
+                            style="width:100%;margin-bottom:.4rem">
+                        <textarea class="nta" id="fiv-note" style="min-height:55px"
+                            placeholder="Active gigs, last message, notes..."></textarea>
+                        <button class="svbtn" onclick="savePlatNotes('fiv')">Save</button>
                     </div>
                 </div>
-
-                <!-- Fiverr -->
-                <div class="habit-group" id="group-fiverr">
-                    <div class="habit-group-header">
-                        <div class="habit-icon" style="background:#1a0d08;">🎯</div>
+                <div class="card">
+                    <div class="ch">
+                        <div class="ic" style="background:#061520">🔵</div>
                         <div>
-                            <div class="habit-group-title">Fiverr / Client Hunt</div>
-                            <div class="task-note" style="margin-top:2px">Optional · 20 min hard stop</div>
-                        </div>
-                        <div class="habit-group-progress" style="margin-left:auto">
-                            <div class="mini-dots" id="dots-fiverr"></div>
+                            <div class="ct">Upwork</div>
+                            <div class="cs">ahmedrahatdev</div>
                         </div>
                     </div>
-                    <div class="task-item optional" data-group="fiverr" data-id="f1" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
+                    <div class="cb">
+                        <div class="goal-section">
+                            <div class="goal-top"><span class="goal-lbl">Profile strength</span><span class="goal-pct"
+                                    id="upw-str">—</span></div>
+                            <div class="pb">
+                                <div class="pbf" id="upw-bar" style="width:0%;background:var(--bl)"></div>
+                            </div>
                         </div>
-                        <div>
-                            <div class="task-name" id="fiverr-label">Fiverr block done (20 min)</div>
-                            <div class="task-note" id="fiverr-note">Phase 1: Gig creation and optimization only. No
-                                hunting yet.</div>
-                        </div>
-                        <div class="optional-badge">opt</div>
+                        <input type="range" id="upw-range" min="0" max="100" value="0" oninput="updatePlatStat('upw')"
+                            style="width:100%;margin-bottom:.4rem">
+                        <textarea class="nta" id="upw-note" style="min-height:55px"
+                            placeholder="Connects, proposals sent, notes..."></textarea>
+                        <button class="svbtn" onclick="savePlatNotes('upw')">Save</button>
                     </div>
                 </div>
-
-                <!-- Night Log -->
-                <div class="habit-group">
-                    <div class="habit-group-header">
-                        <div class="habit-icon" style="background:#0a1200;">🌙</div>
-                        <div>
-                            <div class="habit-group-title">5-Min Night Log</div>
-                            <div class="task-note" style="margin-top:2px">Replaces planning. 3 lines max.</div>
-                        </div>
-                    </div>
-                    <div class="task-item" data-group="night" data-id="n1" onclick="toggleTask(this)">
-                        <div class="custom-check">
-                            <div class="check-mark"></div>
-                        </div>
-                        <div>
-                            <div class="task-name">Night log written (3 wins + tomorrow's 1 task)</div>
-                            <div class="task-note">No future planning beyond tomorrow. Zero motivation writing.</div>
-                        </div>
-                    </div>
-                    <div style="padding: 0.75rem 1.25rem 1.25rem;">
-                        <textarea class="night-log" id="night-log-text"
-                            placeholder="3 things done today...&#10;1 thing for tomorrow...&#10;(Nothing else. 5 lines max.)"></textarea>
-                        <button class="save-log-btn" onclick="saveLog()">Save log</button>
-                    </div>
-                </div>
-
             </div>
 
-            <!-- RIGHT PANEL -->
-            <div class="right-panel">
-
-                <!-- Streak Card -->
-                <div class="panel-card">
-                    <h4>Current streak</h4>
-                    <div class="streak-display">
-                        <div class="streak-num" id="streak-num">0</div>
-                        <div class="streak-label">days in a row</div>
-                    </div>
-                    <div class="streak-meta">
-                        <div class="streak-stat">
-                            <div class="val" id="total-complete" style="color:var(--green)">0</div>
-                            <div class="lbl">Full days</div>
-                        </div>
-                        <div class="streak-stat">
-                            <div class="val" id="total-partial" style="color:var(--amber)">0</div>
-                            <div class="lbl">Partial</div>
-                        </div>
-                        <div class="streak-stat">
-                            <div class="val" id="total-missed" style="color:var(--red)">0</div>
-                            <div class="lbl">Missed</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 90-Day Grid -->
-                <div class="panel-card">
-                    <h4>90-day map</h4>
-                    <div class="day-grid" id="day-grid"></div>
-                    <div style="display:flex; gap:1rem; margin-top:0.75rem; flex-wrap:wrap;">
-                        <span
-                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
-                                style="width:8px;height:8px;border-radius:2px;background:var(--green);display:inline-block;"></span>Complete</span>
-                        <span
-                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
-                                style="width:8px;height:8px;border-radius:2px;background:#854d0e;display:inline-block;"></span>Partial</span>
-                        <span
-                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
-                                style="width:8px;height:8px;border-radius:2px;background:var(--red-dim);display:inline-block;"></span>Missed</span>
-                    </div>
-                </div>
-
-                <!-- Punishments -->
-                <div class="panel-card">
-                    <h4>Punishment system</h4>
-                    <ul class="punishment-list">
-                        <li><span class="p-trigger">1 skip</span>50 extra push-ups next morning before anything else.
-                        </li>
-                        <li><span class="p-trigger">2 skip</span>100 push-ups + post in boys group: "Boys I slipped.
-                            Watching me."</li>
-                        <li><span class="p-trigger">3 skip</span>Delete Facebook and YouTube apps for 48 hours. No
-                            exceptions.</li>
-                        <li><span class="p-trigger">4 skip</span>Send current shirtless photo to boys group with "Day
-                            [X] — I gave up."</li>
-                        <li><span class="p-trigger">5 skip</span>Restart the 90-day challenge from Day 1. Clock resets.
-                        </li>
-                        <li><span class="p-trigger">partial</span>The missed task carries forward as your first task
-                            tomorrow morning.</li>
-                    </ul>
-                </div>
-
+            <div class="stitle" style="margin-top:1.25rem">earnings log</div>
+            <div class="card" id="earn-list">
+                <div style="padding:1rem 1.2rem;color:var(--mu);font-size:.82rem">No earnings logged yet. First dollar
+                    incoming.</div>
             </div>
         </div>
 
+        <!-- EXERCISE -->
+        <div class="page" id="page-exer">
+            <div class="mgrid">
+                <div class="mc">
+                    <div class="mv" id="ex-streak" style="color:var(--amb)">0</div>
+                    <div class="ml">Day streak</div>
+                </div>
+                <div class="mc">
+                    <div class="mv" id="ex-today-pu" style="color:var(--g)">0</div>
+                    <div class="ml">Today push-ups</div>
+                </div>
+                <div class="mc">
+                    <div class="mv" id="ex-best" style="color:var(--pu)">0</div>
+                    <div class="ml">Best single set</div>
+                </div>
+                <div class="mc">
+                    <div class="mv" id="ex-cal" style="color:var(--r)">—</div>
+                    <div class="ml">Calories today</div>
+                </div>
+            </div>
+
+            <!-- Push-up goal -->
+            <div class="goal-section" style="margin-bottom:1rem">
+                <div class="goal-top"><span class="goal-lbl" style="font-size:.9rem">Push-up goal: 100</span><span
+                        class="goal-pct" id="pu-goal-pct" style="font-size:.9rem">0 / 100</span></div>
+                <div class="pb" style="height:8px">
+                    <div class="pbf" id="pu-goal-bar" style="width:0%;background:var(--g)"></div>
+                </div>
+                <div style="font-size:.7rem;color:var(--mu);margin-top:.3rem">Based on your best single-set count</div>
+            </div>
+
+            <div class="stitle">today's workout</div>
+            <div class="card">
+                <div class="tr" id="ex-done-row" onclick="toggleExDone()">
+                    <div class="chk">
+                        <div class="cm"></div>
+                    </div>
+                    <div>
+                        <div class="tl">Workout done today</div>
+                        <div class="tn">Before shower. All sets completed.</div>
+                    </div>
+                </div>
+                <div class="irow">
+                    <div>
+                        <div class="ilbl">Push-ups done</div>
+                        <div class="isub">Total reps today (all sets)</div>
+                    </div>
+                    <input type="number" class="ni" id="pu-today" min="0" placeholder="0" oninput="saveExData()">
+                </div>
+                <div class="irow">
+                    <div>
+                        <div class="ilbl">Best single set</div>
+                        <div class="isub">Max reps without stopping</div>
+                    </div>
+                    <input type="number" class="ni" id="pu-best" min="0" placeholder="0" oninput="saveExData()">
+                </div>
+                <div class="irow">
+                    <div>
+                        <div class="ilbl">Calories intake</div>
+                        <div class="isub">Approx. kcal today</div>
+                    </div>
+                    <input type="number" class="ni" id="cal-inp" min="0" placeholder="0" oninput="saveExData()">
+                </div>
+                <div class="irow">
+                    <div>
+                        <div class="ilbl">Protein intake</div>
+                        <div class="isub">Target: 100g+ (muscle building)</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:.4rem">
+                        <input type="number" class="ni" id="prot-inp" min="0" placeholder="0" oninput="saveExData()">
+                        <span style="font-size:.75rem;color:var(--mu)">g</span>
+                    </div>
+                </div>
+                <div class="irow">
+                    <div>
+                        <div class="ilbl">Weight (optional)</div>
+                        <div class="isub">Log weekly, not daily</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:.4rem">
+                        <input type="number" class="ni" id="wt-inp" min="0" placeholder="71" step="0.1"
+                            oninput="saveExData()">
+                        <span style="font-size:.75rem;color:var(--mu)">kg</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stitle">today's exercises</div>
+            <div class="card" id="ex-list"></div>
+
+            <!-- Pushup phase guide -->
+            <div class="stitle" style="margin-top:1.25rem">progression guide</div>
+            <div class="card">
+                <div class="ch">
+                    <div class="ct">Push-up targets by week</div>
+                </div>
+                <div class="cb"
+                    style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem">
+                    <div style="font-size:.78rem"><strong style="color:var(--g)">Wk 1–2</strong><br><span
+                            style="color:var(--mu)">3×10, 3×15</span></div>
+                    <div style="font-size:.78rem"><strong style="color:var(--g)">Wk 3–4</strong><br><span
+                            style="color:var(--mu)">3×20, 3×25</span></div>
+                    <div style="font-size:.78rem"><strong style="color:var(--bl)">Wk 5–6</strong><br><span
+                            style="color:var(--mu)">4×25, 4×30</span></div>
+                    <div style="font-size:.78rem"><strong style="color:var(--bl)">Wk 7–8</strong><br><span
+                            style="color:var(--mu)">4×35, 5×35</span></div>
+                    <div style="font-size:.78rem"><strong style="color:var(--amb)">Wk 9–10</strong><br><span
+                            style="color:var(--mu)">5×40, 3×max</span></div>
+                    <div style="font-size:.78rem"><strong style="color:var(--r)">Wk 11–12</strong><br><span
+                            style="color:var(--mu)">3×max+5, 100 target</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HABITS -->
+        <div class="page" id="page-habit">
+            <div class="stitle">bonus habit
+                <button class="edbtn" onclick="openEditBonus()">Edit</button>
+            </div>
+            <div class="card">
+                <div class="ch">
+                    <div class="ic" style="background:#1a0a00">⭐</div>
+                    <div>
+                        <div class="ct" id="bonus-title">Read 10 pages of any book</div>
+                        <div class="cs" id="bonus-sub">Small daily input. Compounding over 90 days.</div>
+                    </div>
+                    <div style="margin-left:auto;display:flex;align-items:center;gap:.6rem">
+                        <span style="font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--amb)"
+                            id="bonus-streak">0 streak</span>
+                    </div>
+                </div>
+                <div class="tr" id="bonus-row" onclick="toggleBonus()">
+                    <div class="chk">
+                        <div class="cm"></div>
+                    </div>
+                    <div>
+                        <div class="tl" id="bonus-task-label">Done today</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 90-day calendar -->
+            <div class="stitle" style="margin-top:1.25rem">90-day overview</div>
+            <div class="card">
+                <div class="ch">
+                    <div class="ct">Progress Map</div>
+                    <div class="cs" style="margin-left:auto;display:flex;gap:.75rem">
+                        <span style="font-size:.65rem;color:var(--mu);display:flex;align-items:center;gap:3px"><span
+                                style="width:8px;height:8px;border-radius:2px;background:var(--g);display:inline-block"></span>Full
+                            day</span>
+                        <span style="font-size:.65rem;color:var(--mu);display:flex;align-items:center;gap:3px"><span
+                                style="width:8px;height:8px;border-radius:2px;background:#854d0e;display:inline-block"></span>Partial</span>
+                        <span style="font-size:.65rem;color:var(--mu);display:flex;align-items:center;gap:3px"><span
+                                style="width:8px;height:8px;border-radius:2px;background:var(--rdim);display:inline-block"></span>Missed</span>
+                    </div>
+                </div>
+                <div class="cb">
+                    <div id="day-grid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px"></div>
+                </div>
+            </div>
+
+            <!-- Streak stats -->
+            <div class="tcol">
+                <div class="card">
+                    <div class="ch">
+                        <div class="ct">Streak stats</div>
+                    </div>
+                    <div class="cb">
+                        <div class="strk">
+                            <div class="sv" id="hab-streak">0</div>
+                            <div class="sl">day streak</div>
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--b1)">
+                            <div style="text-align:center">
+                                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--g)"
+                                    id="hab-full">0</div>
+                                <div
+                                    style="font-size:.62rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em">
+                                    Full days</div>
+                            </div>
+                            <div style="text-align:center">
+                                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--amb)"
+                                    id="hab-partial">0</div>
+                                <div
+                                    style="font-size:.62rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em">
+                                    Partial</div>
+                            </div>
+                            <div style="text-align:center">
+                                <div style="font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:700;color:var(--r)"
+                                    id="hab-missed">0</div>
+                                <div
+                                    style="font-size:.62rem;color:var(--mu);text-transform:uppercase;letter-spacing:.05em">
+                                    Missed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="ch">
+                        <div class="ct">Punishment log</div>
+                    </div>
+                    <div class="cb">
+                        <ul style="list-style:none">
+                            <li
+                                style="padding:.5rem 0;border-bottom:1px solid var(--b1);font-size:.78rem;display:flex;gap:.5rem">
+                                <span
+                                    style="background:var(--rbg);border:1px solid var(--rdim);border-radius:3px;padding:1px 5px;font-size:.6rem;color:var(--r);font-family:'JetBrains Mono',monospace;flex-shrink:0">1
+                                    miss</span>50 extra push-ups first thing next morning</li>
+                            <li
+                                style="padding:.5rem 0;border-bottom:1px solid var(--b1);font-size:.78rem;display:flex;gap:.5rem">
+                                <span
+                                    style="background:var(--rbg);border:1px solid var(--rdim);border-radius:3px;padding:1px 5px;font-size:.6rem;color:var(--r);font-family:'JetBrains Mono',monospace;flex-shrink:0">2
+                                    miss</span>100 push-ups + post in boys group</li>
+                            <li
+                                style="padding:.5rem 0;border-bottom:1px solid var(--b1);font-size:.78rem;display:flex;gap:.5rem">
+                                <span
+                                    style="background:var(--rbg);border:1px solid var(--rdim);border-radius:3px;padding:1px 5px;font-size:.6rem;color:var(--r);font-family:'JetBrains Mono',monospace;flex-shrink:0">3
+                                    miss</span>Delete FB + YouTube apps for 48 hours</li>
+                            <li
+                                style="padding:.5rem 0;border-bottom:1px solid var(--b1);font-size:.78rem;display:flex;gap:.5rem">
+                                <span
+                                    style="background:var(--rbg);border:1px solid var(--rdim);border-radius:3px;padding:1px 5px;font-size:.6rem;color:var(--r);font-family:'JetBrains Mono',monospace;flex-shrink:0">4
+                                    miss</span>Send shirtless photo to boys group</li>
+                            <li style="padding:.5rem 0;font-size:.78rem;display:flex;gap:.5rem"><span
+                                    style="background:var(--rbg);border:1px solid var(--rdim);border-radius:3px;padding:1px 5px;font-size:.6rem;color:var(--r);font-family:'JetBrains Mono',monospace;flex-shrink:0">5
+                                    miss</span>Reset challenge — restart from Day 1</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <div class="mov" id="modal-tasks">
+        <div class="mo">
+            <h3>Edit Daily Tasks</h3>
+            <div id="task-edit-list"></div>
+            <button class="bs" onclick="addTaskRow()" style="width:100%;margin-top:.5rem;font-size:.78rem">+ Add
+                task</button>
+            <div class="ma"><button class="bs" onclick="saveTaskEdits()">Save</button><button class="bs"
+                    onclick="closeModal('modal-tasks')">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="mov" id="modal-steps">
+        <div class="mo">
+            <h3>Edit Freelancing Steps</h3>
+            <p style="font-size:.78rem;color:var(--mu);margin-bottom:.75rem">These are your daily 5 actions toward $5k.
+                Edit to match your current stage.</p>
+            <div id="steps-edit-list"></div>
+            <div class="ma"><button class="bs" onclick="saveStepEdits()">Save</button><button class="bs"
+                    onclick="closeModal('modal-steps')">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="mov" id="modal-bonus">
+        <div class="mo">
+            <h3>Edit Bonus Habit</h3>
+            <div class="fl" style="margin-bottom:.75rem"><label
+                    style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);display:block;margin-bottom:.35rem">Habit
+                    name</label><input type="text" class="mi" id="bonus-name-inp" placeholder="e.g. Read 10 pages">
+            </div>
+            <div class="fl"><label
+                    style="font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);display:block;margin-bottom:.35rem">Description</label><input
+                    type="text" class="mi" id="bonus-sub-inp" placeholder="Why this matters..."></div>
+            <div class="ma"><button class="bs" onclick="saveBonusEdit()">Save</button><button class="bs"
+                    onclick="closeModal('modal-bonus')">Cancel</button></div>
+        </div>
+    </div>
+
+    <div class="mov" id="modal-y4">
+        <div class="mo">
+            <h3>Edit 4th Year Subjects</h3>
+            <p style="font-size:.78rem;color:var(--mu);margin-bottom:.75rem">Add your actual subject names. Mark type:
+                Math or Theory.</p>
+            <div id="y4-edit-list"></div>
+            <button class="bs" onclick="addY4Row()" style="width:100%;margin-top:.5rem;font-size:.78rem">+ Add
+                subject</button>
+            <div class="ma"><button class="bs" onclick="saveY4Edits()">Save</button><button class="bs"
+                    onclick="closeModal('modal-y4')">Cancel</button></div>
+        </div>
     </div>
 
     <script>
-        const TASKS_CONFIG = {
-            exercise: ['e1', 'e2', 'e3'],
-            study: ['s1', 's2'],
-            coding: ['c1', 'c2'],
-            fiverr: ['f1'],
-            night: ['n1']
-        };
+        // ========== DATA ==========
+        const GS = k => { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : null; } catch (e) { return null; } };
+        const SS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
+        const TK = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+        const YK = () => { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+        const TD = () => GS('d_' + TK()) || {};
+        const SVD = v => SS('d_' + TK(), v);
+        const getDD = n => { const s = GS('startDate'); if (!s) return null; const d = new Date(s); d.setDate(d.getDate() + n - 1); return GS(`d_${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`); };
+        const getDN = () => { const s = GS('startDate'); if (!s) return 1; const diff = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(s).setHours(0, 0, 0, 0)) / 86400000); return Math.max(1, Math.min(90, diff + 1)); };
+        const getPhase = d => d <= 30 ? 1 : d <= 60 ? 2 : 3;
 
-        const ALL_REQUIRED = ['e1', 'e2', 'e3', 's1', 's2', 'c1', 'c2', 'n1'];
+        // ========== ACADEMICS DATA ==========
+        const BM_CH = [
+            { id: 'bm1', name: 'Number System', vids: 7, min: 20 },
+            { id: 'bm2', name: 'Logarithm', vids: 8, min: 20 },
+            { id: 'bm3', name: 'Theory of Set', vids: 12, min: 20 },
+            { id: 'bm4', name: 'Matrix', vids: 6, min: 20 },
+            { id: 'bm5', name: 'Calculus', vids: 11, min: 20 },
+            { id: 'bm6', name: 'Permutation & Combination', vids: 8, min: 20 },
+            { id: 'bm7', name: 'Mathematics of Finance', vids: 3, min: 25 }
+        ];
+        const MA_CH = [
+            { id: 'ma1', name: 'Cost Sheet', vids: 5 }, { id: 'ma2', name: 'Cash Budget', vids: 5 },
+            { id: 'ma3', name: 'Capital Budget', vids: 5 }, { id: 'ma4', name: 'Absorption & Variable Costing', vids: 5 },
+            { id: 'ma5', name: 'Cost Volume Profit Relationship', vids: 5 }, { id: 'ma6', name: 'Flexible Budget', vids: 5 },
+            { id: 'ma7', name: 'Standard Costing', vids: 5 }
+        ];
+        const ST_CH = [
+            { id: 'st1', name: 'Data Classification', vids: 5, known: true },
+            { id: 'st2', name: 'Measures of Dispersion', vids: 5, known: true },
+            { id: 'st3', name: 'Correlation Analysis', vids: 5, known: true },
+            { id: 'st4', name: 'Regression Analysis', vids: 5, known: true },
+            { id: 'st5', name: 'Index Number', vids: 5 },
+            { id: 'st6', name: 'Time Series', vids: 5 },
+            { id: 'st7', name: 'Central Tendency', vids: 5, known: true }
+        ];
+        const DEFAULT_Y4 = [
+            { id: 'y1', name: 'Investment Management', type: 'math' },
+            { id: 'y2', name: 'Financial Management', type: 'math' },
+            { id: 'y3', name: 'Project Management', type: 'math' },
+            { id: 'y4', name: 'Subject 4 (edit name)', type: 'theory' },
+            { id: 'y5', name: 'Subject 5 (edit name)', type: 'theory' },
+            { id: 'y6', name: 'Subject 6 (edit name)', type: 'theory' },
+            { id: 'y7', name: 'Subject 7 (edit name)', type: 'theory' },
+            { id: 'y8', name: 'Subject 8 (edit name)', type: 'theory' },
+            { id: 'y9', name: 'Subject 9 (edit name)', type: 'theory' }
+        ];
+        const PHA_MODS = ['React Fundamentals', 'React Hooks', 'Context API', 'React Router', 'Express.js', 'MongoDB + Mongoose', 'JWT Auth', 'Node.js Advanced', 'REST API Design', 'Firebase', 'Next.js Basics', 'Full-Stack Projects', 'AI Integration'];
+        const PHB_PHASES = [
+            { id: 'p1', name: 'Phase 1 — Foundations', mods: ['HTML', 'CSS', 'Tailwind CSS', 'JavaScript', 'JS Projects'] },
+            { id: 'p2', name: 'Phase 2 — Backend', mods: ['Node.js', 'Express', 'Mongoose', 'Prisma', 'Drizzle', 'PostgreSQL', 'NeonDB', 'Auth System', 'REST APIs', 'Open Source Project'] },
+            { id: 'p3', name: 'Phase 3 — React Frontend', mods: ['React Fundamentals', 'API Handling', 'Redux', 'Redux Toolkit', 'Zustand'] },
+            { id: 'p4', name: 'Phase 4 — Full-Stack + AI', mods: ['Full-Stack Projects', 'TensorFlow.js', 'Langchain'] }
+        ];
+        const DEFAULT_TASKS = [
+            { id: 't1', label: 'No phone for 30 min after waking', note: 'Water first. This breaks the FB loop.', req: true },
+            { id: 't2', label: 'Morning exercise done', note: 'Before shower. Log details in Exercise tab.', req: true },
+            { id: 't3', label: 'Study session completed (1.5 hrs)', note: 'Current subject in Academics tab. Problems, not just reading.', req: true },
+            { id: 't4', label: '5 new vocab words used in writing', note: 'Write 1 sentence using each word.', req: true },
+            { id: 't5', label: 'Coding session done (focused)', note: 'Timer on. Phone out. No AI during practice.', req: true },
+            { id: 't6', label: 'Can explain what I coded today', note: 'Say it out loud or write it. Pause-and-explain rule.', req: true },
+            { id: 't7', label: 'Freelancing steps done (3+ actions)', note: 'Details in Freelancing tab.', req: false },
+            { id: 't8', label: 'Bonus habit done', note: 'Details in Habits tab.', req: false },
+            { id: 't9', label: 'Night log written', note: '3 wins. 1 tomorrow task. 5 lines max.', req: true }
+        ];
+        const DEFAULT_STEPS = [
+            'Optimize Fiverr gig (SEO, description, images)',
+            'Send 3 outreach messages (LinkedIn / Facebook / Discord)',
+            'Research 1 niche gap or client type',
+            'Check buyer requests / apply on Upwork',
+            'Learn 1 thing about freelancing, pricing, or client handling'
+        ];
+        const DEFAULT_EX = [
+            { id: 'ex1', label: 'Push-ups (all sets done)', note: 'Form over speed. Full range.' },
+            { id: 'ex2', label: 'Plank hold (30 sec → 2 min)', note: 'Core tight. Hips level. Breathe.' },
+            { id: 'ex3', label: 'Dumbbell shoulder press (3×10)', note: 'Front + side deltoid. 10kg. Seated or standing.' },
+            { id: 'ex4', label: 'Dumbbell bent-over rows (3×10 each)', note: 'Lean on chair. Pull to hip. Back thickness.' },
+            { id: 'ex5', label: 'Bodyweight squats (3×20)', note: 'Add from Phase 2. Biggest fat burner.' }
+        ];
 
-        function getStorage(key, def) {
-            try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : def; }
-            catch (e) { return def; }
+        // ========== SETUP ==========
+        let setupPlan = 'A';
+        function selectPlan(p) {
+            setupPlan = p;
+            document.getElementById('ra').classList.toggle('sel', p === 'A');
+            document.getElementById('rb').classList.toggle('sel', p === 'B');
         }
-
-        function setStorage(key, val) {
-            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { }
-        }
-
-        function getStartDate() { return getStorage('habit_start', null); }
-        function getDayNumber() {
-            const start = getStartDate();
-            if (!start) return 1;
-            const diff = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(start).setHours(0, 0, 0, 0)) / 86400000);
-            return Math.max(1, Math.min(90, diff + 1));
-        }
-
-        function getTodayKey() {
-            const d = new Date();
-            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-        }
-
-        function getYesterdayKey() {
-            const d = new Date(); d.setDate(d.getDate() - 1);
-            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-        }
-
-        function getTodayData() { return getStorage('day_' + getTodayKey(), {}); }
-        function saveTodayData(data) { setStorage('day_' + getTodayKey(), data); }
-
-        function getDayData(dayNum) {
-            const start = getStartDate();
-            if (!start) return {};
-            const d = new Date(start);
-            d.setDate(d.getDate() + dayNum - 1);
-            const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-            return getStorage('day_' + key, null);
-        }
-
-        function startChallenge() {
-            const val = document.getElementById('start-date').value;
-            if (!val) { alert('Pick a start date.'); return; }
-            setStorage('habit_start', val);
+        function startApp() {
+            const d = document.getElementById('sd').value;
+            if (!d) { alert('Pick a start date.'); return; }
+            SS('startDate', d);
+            SS('webPlan', setupPlan);
+            const n = document.getElementById('uname').value || 'Sir';
+            SS('userName', n);
             init();
         }
 
-        function getPhase(day) {
-            if (day <= 30) return 1;
-            if (day <= 60) return 2;
-            return 3;
+        // ========== INIT ==========
+        function init() {
+            const sd = GS('startDate');
+            if (!sd) {
+                document.getElementById('setup').style.display = 'flex';
+                document.getElementById('app').style.display = 'none';
+                document.getElementById('sd').value = new Date().toISOString().split('T')[0];
+                return;
+            }
+            document.getElementById('setup').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            const day = getDN();
+            document.getElementById('daybadge').textContent = `Day ${day}/90`;
+            renderDash();
+            renderAcad();
+            renderWebDev();
+            renderFree();
+            renderExer();
+            renderHabits();
+            checkPunishment(day);
         }
 
-        function updatePhaseContent(day) {
-            const phase = getPhase(day);
-            const week = Math.ceil(day / 7);
-
-            // Phase tag
-            const tag = document.getElementById('phase-tag');
-            if (phase === 1) { tag.textContent = 'Phase 1 · Foundation'; tag.style.background = '#0a1f10'; tag.style.color = 'var(--green)'; }
-            else if (phase === 2) { tag.textContent = 'Phase 2 · Build'; tag.style.background = 'var(--blue-bg)'; tag.style.color = 'var(--blue)'; }
-            else { tag.textContent = 'Phase 3 · Advance'; tag.style.background = 'var(--amber-bg)'; tag.style.color = 'var(--amber)'; }
-
-            // Exercise labels
-            const pushupSets = week <= 1 ? '3 × 10' : week <= 2 ? '3 × 15' : week <= 3 ? '3 × 20' : week <= 4 ? '3 × 25' : week <= 5 ? '4 × 25' : week <= 6 ? '4 × 30' : week <= 7 ? '4 × 35' : week <= 8 ? '5 × 35' : week <= 9 ? '5 × 40' : '3 × max effort';
-            document.getElementById('exercise-label').textContent = `Push-ups (${pushupSets})`;
-
-            let extraLabel = 'Plank hold (30 sec)';
-            let extraNote = 'Core tight. Hips level. Breathe.';
-            if (phase === 2) { extraLabel = 'Dumbbell rows + shoulder press (3 × 10 each)'; extraNote = 'Rows: lean on chair, pull to hip. Press: slow and controlled. 10kg.'; }
-            if (phase === 3) { extraLabel = 'Full routine — push-ups + rows + press + squats + plank'; extraNote = '30 min session. 4 exercises. This is the payoff phase.'; }
-            document.getElementById('extra-exercise-label').textContent = extraLabel;
-            document.getElementById('extra-exercise-note').textContent = extraNote;
-
-            // Study labels
-            let studySubject = 'Business Math — first pass';
-            let studyNote = 'Phase 1: 2 chapters/week. Problems, not just reading.';
-            if (day > 30 && day <= 44) { studySubject = 'Management Accounting — first pass'; studyNote = 'Phase 2: chapters ' + Math.min(Math.ceil((day - 30) / 3.5) * 2 - 1, 7) + '. Last 15 min: Business Math revision.'; }
-            else if (day > 44 && day <= 60) { studySubject = 'Statistics — first pass'; studyNote = 'Phase 2: chapters ' + Math.min(Math.ceil((day - 44) / 2) * 2 - 1, 7) + '. Quick revision of prev subjects in last 15 min.'; }
-            else if (day > 60 && day <= 74) { studySubject = 'Revision — Business Math + Mgmt Accounting'; studyNote = 'Phase 3: full re-drill. 2 hrs. Weak chapters only.'; }
-            else if (day > 74) { studySubject = 'Revision — Statistics + past papers (timed)'; studyNote = 'Phase 3: timed practice. Past question papers. Exam mode.'; }
-            document.getElementById('study-subject-label').textContent = `${studySubject} (${phase === 3 ? '2 hrs' : '1.5 hrs'})`;
-            document.getElementById('study-subject-note').textContent = studyNote;
-
-            // Coding labels
-            let codingLabel = 'Coding session done (1 hr focused)';
-            let codingNote = 'JS fundamentals. Close-and-rewrite. Timer on.';
-            if (phase === 2) { codingLabel = 'Coding session done (1.5 hrs focused)'; codingNote = 'Move to DOM manipulation, then React basics. Build 1 small project/week.'; }
-            if (phase === 3) { codingLabel = 'Coding session done (1 hr minimum)'; codingNote = 'Work on portfolio project — PawDesh landing page or Figma-to-React conversion.'; }
-            document.getElementById('coding-label').textContent = codingLabel;
-            document.getElementById('coding-note').textContent = codingNote;
-
-            // Fiverr labels
-            let fiverrLabel = 'Fiverr block done (20 min)';
-            let fiverrNote = 'Phase 1: Gig creation and optimization only.';
-            if (phase === 2) { fiverrLabel = 'Sent 3 outreach messages (LinkedIn/Facebook/Discord)'; fiverrNote = 'Phase 2: Active hunting. You don\'t need full skill. Pitch + outsource if job lands.'; }
-            if (phase === 3) { fiverrLabel = 'Fiverr active only if pipeline exists'; fiverrNote = 'Phase 3: Only if a client is already in conversation. Exams come first.'; }
-            document.getElementById('fiverr-label').textContent = fiverrLabel;
-            document.getElementById('fiverr-note').textContent = fiverrNote;
+        // ========== PAGE NAV ==========
+        function goPage(id, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            btn.classList.add('active');
         }
 
-        function toggleTask(el) {
-            el.classList.toggle('checked');
-            const id = el.dataset.id;
-            const data = getTodayData();
-            if (el.classList.contains('checked')) data[id] = true;
-            else delete data[id];
-            saveTodayData(data);
-            updateStats();
-            checkDayComplete(data);
+        // ========== PUNISHMENT ==========
+        function checkPunishment(day) {
+            if (day <= 1) return;
+            const yData = getDD(day - 1);
+            const banner = document.getElementById('punbanner');
+            const tasks = getTasks();
+            const reqIds = tasks.filter(t => t.req).map(t => t.id);
+            const punMsgs = [
+                '50 extra push-ups right now — before you open anything else today.',
+                '100 push-ups + post in boys group: "Boys I slipped. Watching me."',
+                'Delete Facebook and YouTube apps for 48 hours. Right now. No exceptions.',
+                'Send current shirtless photo to boys group with your current day count.',
+                'Clock resets. You restart from Day 1 today. Update your start date below.'
+            ];
+            let consec = 0;
+            for (let i = day - 1; i >= 1; i--) {
+                const d = getDD(i);
+                if (!d || reqIds.filter(id => d[id]).length < reqIds.length) consec++;
+                else break;
+            }
+            if (!yData || reqIds.filter(id => yData[id]).length < reqIds.length) {
+                banner.style.display = 'block';
+                document.getElementById('punmsg').textContent = punMsgs[Math.min(consec - 1, 4)];
+            } else { banner.style.display = 'none'; }
         }
 
-        function loadTodayChecks() {
-            const data = getTodayData();
-            document.querySelectorAll('.task-item').forEach(el => {
-                if (data[el.dataset.id]) el.classList.add('checked');
-                else el.classList.remove('checked');
+        // ========== TASKS ==========
+        function getTasks() { return GS('tasks') || JSON.parse(JSON.stringify(DEFAULT_TASKS)); }
+        function renderDash() {
+            const day = getDN(), ph = getPhase(day), data = TD(), tasks = getTasks();
+            // Dash stats
+            const reqIds = tasks.filter(t => t.req).map(t => t.id);
+            const done = reqIds.filter(id => data[id]).length;
+            let streak = 0, full = 0;
+            for (let i = day - 1; i >= 1; i--) { const d = getDD(i); if (d && reqIds.every(id => d[id])) { streak++; full++; } else break; }
+            document.getElementById('dashstats').innerHTML = `
+    <div class="ds"><div class="dsv">${day}</div><div class="dsl">Day of 90</div></div>
+    <div class="ds"><div class="dsv" style="color:var(--g)">${done}/${reqIds.length}</div><div class="dsl">Tasks done</div></div>
+    <div class="ds"><div class="dsv" style="color:var(--amb)">${streak}</div><div class="dsl">Streak</div></div>
+    <div class="ds"><div class="dsv" style="color:var(--pu)">Phase ${ph}</div><div class="dsl">${ph === 1 ? 'Foundation' : ph === 2 ? 'Build' : 'Advance'}</div></div>
+  `;
+            // Focus card
+            const subjects = ['Business Math', 'Mgmt Accounting', 'Statistics'];
+            const subNotes = ['Chapters + problem solving. 2 chapters/week.', '4-5 YouTube videos per chapter. Course in May-June.', 'Revision + YouTube basics. Course in May-June.'];
+            const si = ph === 1 ? 0 : ph === 2 && day <= 44 ? 1 : 2;
+            document.getElementById('fc-study').textContent = subjects[si];
+            document.getElementById('fc-study-sub').textContent = subNotes[si];
+            const plan = GS('webPlan') || 'A';
+            document.getElementById('fc-code').textContent = plan === 'A' ? 'PH Level 2 — current module' : 'Udemy MERN — current phase';
+            const exTargets = ['3×10–15 push-ups + 30s plank', '4×25–30 push-ups + rows + shoulder press', '5×35–40 push-ups + full routine 30 min'];
+            document.getElementById('fc-ex').textContent = exTargets[ph - 1];
+            // Task list
+            const tl = document.getElementById('task-list');
+            tl.innerHTML = tasks.map(t => `
+    <div class="tr ${data[t.id] ? 'done' : ''} ${t.req ? '' : 'opacity: 0.75'}" onclick="toggleTask('${t.id}',this)" style="${t.req ? '' : 'opacity:.78'}">
+      <div class="chk"><div class="cm"></div></div>
+      <div style="flex:1">
+        <div class="tl">${t.label}${!t.req ? '<span style="font-size:.6rem;background:var(--s2);border:1px solid var(--b2);border-radius:3px;padding:1px 5px;color:var(--mu);margin-left:.5rem;font-family:\'JetBrains Mono\',monospace">opt</span>' : ''}</div>
+        ${t.note ? `<div class="tn">${t.note}</div>` : ''}
+      </div>
+    </div>`).join('');
+            // Night log
+            const nl = GS('log_' + TK()) || '';
+            document.getElementById('nightlog').value = nl;
+        }
+
+        function toggleTask(id, el) {
+            el.classList.toggle('done');
+            const data = TD();
+            if (el.classList.contains('done')) data[id] = true; else delete data[id];
+            SVD(data);
+            renderDash();
+            renderHabits();
+        }
+
+        function saveLog() {
+            SS('log_' + TK(), document.getElementById('nightlog').value);
+            const b = document.querySelector('#page-dash .svbtn');
+            const orig = b.textContent; b.textContent = '✓ Saved';
+            setTimeout(() => b.textContent = orig, 1500);
+        }
+
+        // EDIT TASKS MODAL
+        function openEditTasks() {
+            const tasks = getTasks();
+            document.getElementById('task-edit-list').innerHTML = tasks.map(t => `
+    <div class="ter">
+      <input type="text" class="mi" value="${t.label}" data-id="${t.id}" style="margin-bottom:0">
+      <button class="delb" onclick="this.parentElement.remove()">×</button>
+    </div>`).join('');
+            document.getElementById('modal-tasks').classList.add('open');
+        }
+        function addTaskRow() {
+            const div = document.createElement('div'); div.className = 'ter';
+            const id = 'tc' + Date.now();
+            div.innerHTML = `<input type="text" class="mi" placeholder="New task..." data-id="${id}" style="margin-bottom:0"><button class="delb" onclick="this.parentElement.remove()">×</button>`;
+            document.getElementById('task-edit-list').appendChild(div);
+        }
+        function saveTaskEdits() {
+            const rows = document.querySelectorAll('#task-edit-list .ter input');
+            const existing = getTasks();
+            const existMap = {};
+            existing.forEach(t => existMap[t.id] = t);
+            const newTasks = Array.from(rows).map(inp => {
+                const id = inp.dataset.id;
+                return existMap[id] ? { ...existMap[id], label: inp.value } : { id, label: inp.value, note: '', req: false };
+            }).filter(t => t.label.trim());
+            SS('tasks', newTasks);
+            closeModal('modal-tasks');
+            renderDash();
+        }
+
+        // ========== ACADEMICS ==========
+        function acadTab(id, btn) {
+            document.querySelectorAll('#acad-tabs .stab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.spanel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('sp-' + id).classList.add('active');
+        }
+
+        function renderChapters(chapters, prefix, color, adjustable) {
+            return chapters.map(ch => {
+                const saved = GS(`ch_${ch.id}`) || { watched: [], practiced: false };
+                const watched = saved.watched || [];
+                const vids = GS(`ch_${ch.id}_vids`) || ch.vids;
+                const pct = Math.round(watched.length / vids * 100);
+                const known = ch.known;
+                return `<div class="chrow">
+      <div class="chtop">
+        <div class="chn">${known ? '🟦 ' : ''}<strong>${ch.name}</strong></div>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          ${adjustable ? `<button class="smbtn" onclick="editVidCount('${ch.id}',${vids})">✎ ${vids} vids</button>` : `<span class="chm">${vids} videos · ~${ch.min || 20}min each</span>`}
+          <span class="badge ${pct === 100 ? 'bg' : pct > 0 ? 'ba' : 'br'}">${pct === 100 ? 'Done' : pct > 0 ? pct + '%' : 'Not started'}</span>
+        </div>
+      </div>
+      <div class="pb"><div class="pbf" style="width:${pct}%;background:${color}"></div></div>
+      <div class="vgrid">${Array.from({ length: vids }, (_, i) => `<div class="vb ${watched.includes(i) ? 'w' : known && i < 3 ? 'k' : ''}" onclick="toggleVid('${ch.id}',${i},${vids})">${i + 1}</div>`).join('')}</div>
+      <div style="margin-top:.5rem;display:flex;align-items:center;gap:.6rem">
+        <div class="tr ${saved.practiced ? 'done' : ''}" onclick="togglePracticed('${ch.id}')" style="padding:.4rem .6rem;border:1px solid var(--b2);border-radius:6px;border-bottom:1px solid var(--b2);width:auto;display:inline-flex;gap:.5rem;font-size:.75rem">
+          <div class="chk" style="width:14px;height:14px;border-radius:3px"><div class="cm" style="width:6px;height:4px"></div></div>
+          <span class="tl" style="font-size:.75rem">Practice problems done</span>
+        </div>
+      </div>
+    </div>`;
+            }).join('');
+        }
+
+        function renderAcad() {
+            // BM
+            document.getElementById('bm-chapters').innerHTML = renderChapters(BM_CH, 'bm', '#22c55e', false);
+            updateSubjectProgress('bm', BM_CH, 'bm-bar', 'bm-pct', 'bm-overall');
+            // MA
+            document.getElementById('ma-chapters').innerHTML = renderChapters(MA_CH, 'ma', '#3b82f6', true);
+            updateSubjectProgress('ma', MA_CH, 'ma-bar', 'ma-pct', 'ma-overall');
+            // ST
+            document.getElementById('st-chapters').innerHTML = renderChapters(ST_CH, 'st', '#a855f7', true);
+            updateSubjectProgress('st', ST_CH, 'st-bar', 'st-pct', 'st-overall');
+            // Y4
+            renderY4();
+            // Tax
+            const ts = GS('tax_status') || 'waiting';
+            document.getElementById('tax-status').textContent = ts === 'waiting' ? 'Waiting for course purchase. Do not start this yet.' : ts === 'purchased' ? 'Course purchased. Ready to begin.' : ts === 'inprogress' ? 'In progress. Add chapter list and track videos.' : 'Done. Ready for exam.';
+        }
+
+        function updateSubjectProgress(prefix, chapters, barId, pctId, overallId) {
+            let totalVids = 0, watched = 0;
+            chapters.forEach(ch => {
+                const vids = GS(`ch_${ch.id}_vids`) || ch.vids;
+                const saved = GS(`ch_${ch.id}`) || { watched: [] };
+                totalVids += vids;
+                watched += (saved.watched || []).length;
             });
-            if (data['log']) document.getElementById('night-log-text').value = data['log'];
+            const pct = totalVids > 0 ? Math.round(watched / totalVids * 100) : 0;
+            document.getElementById(barId).style.width = pct + '%';
+            document.getElementById(pctId).textContent = pct + '%';
+            document.getElementById(overallId).textContent = pct + '% complete';
         }
 
-        function checkDayComplete(data) {
-            const allDone = ALL_REQUIRED.every(id => data[id]);
-            document.getElementById('day-complete-banner').style.display = allDone ? 'block' : 'none';
+        function toggleVid(chId, idx, total) {
+            const saved = GS(`ch_${chId}`) || { watched: [], practiced: false };
+            const w = saved.watched || [];
+            const pos = w.indexOf(idx);
+            if (pos > -1) w.splice(pos, 1); else w.push(idx);
+            saved.watched = w;
+            SS(`ch_${chId}`, saved);
+            renderAcad();
         }
 
-        function updateDots(groupId, taskIds, data) {
-            const container = document.getElementById('dots-' + groupId);
-            if (!container) return;
-            container.innerHTML = taskIds.map(id =>
-                `<div class="mini-dot ${data[id] ? 'done' : ''}"></div>`
-            ).join('');
+        function togglePracticed(chId) {
+            const saved = GS(`ch_${chId}`) || { watched: [], practiced: false };
+            saved.practiced = !saved.practiced;
+            SS(`ch_${chId}`, saved);
+            renderAcad();
         }
 
-        function updateStats() {
-            const data = getTodayData();
-            const done = ALL_REQUIRED.filter(id => data[id]).length;
-            document.getElementById('stat-done').textContent = done + '/' + ALL_REQUIRED.length;
+        function editVidCount(chId, current) {
+            const n = prompt(`Adjust video count for this chapter (current: ${current}):`, current);
+            if (n && !isNaN(n) && parseInt(n) > 0) {
+                SS(`ch_${chId}_vids`, parseInt(n));
+                renderAcad();
+            }
+        }
 
-            updateDots('exercise', TASKS_CONFIG.exercise, data);
-            updateDots('study', TASKS_CONFIG.study, data);
-            updateDots('coding', TASKS_CONFIG.coding, data);
-            updateDots('fiverr', TASKS_CONFIG.fiverr, data);
+        function setTaxStatus(s) { SS('tax_status', s); renderAcad(); }
 
-            const day = getDayNumber();
-            let streak = 0, complete = 0, partial = 0, missed = 0;
+        function renderY4() {
+            const subs = GS('y4_subs') || DEFAULT_Y4;
+            document.getElementById('y4-list').innerHTML = subs.map(s => {
+                const st = GS('y4_st_' + s.id) || 'none';
+                return `<div class="chrow">
+      <div class="chtop">
+        <div class="chn">${s.name} <span class="badge ${s.type === 'math' ? 'br' : 'bb'}">${s.type}</span></div>
+        <div style="display:flex;gap:.4rem">
+          <button class="smbtn" onclick="cycleY4('${s.id}')">
+            ${st === 'none' ? 'Not started' : st === 'inprog' ? 'In progress' : 'Done'}
+          </button>
+        </div>
+      </div>
+      <div class="pb"><div class="pbf" style="width:${st === 'done' ? 100 : st === 'inprog' ? 50 : 0}%;background:${st === 'done' ? 'var(--g)' : st === 'inprog' ? 'var(--amb)' : 'var(--b2)'}"></div></div>
+    </div>`;
+            }).join('');
+        }
 
-            for (let i = 1; i < day; i++) {
-                const d = getDayData(i);
-                if (d === null) { if (i < day) { missed++; streak = 0; } continue; }
-                const cnt = ALL_REQUIRED.filter(id => d[id]).length;
-                if (cnt === ALL_REQUIRED.length) { complete++; streak++; }
+        function cycleY4(id) {
+            const states = ['none', 'inprog', 'done'];
+            const cur = GS('y4_st_' + id) || 'none';
+            SS('y4_st_' + id, states[(states.indexOf(cur) + 1) % 3]);
+            renderY4();
+        }
+
+        function openEditY4() {
+            const subs = GS('y4_subs') || DEFAULT_Y4;
+            document.getElementById('y4-edit-list').innerHTML = subs.map(s => `
+    <div class="ter">
+      <input type="text" class="mi" value="${s.name}" data-id="${s.id}" style="margin-bottom:0">
+      <select class="mi" data-type="${s.id}" style="width:80px;margin-bottom:0;margin-left:4px">
+        <option value="math" ${s.type === 'math' ? 'selected' : ''}>Math</option>
+        <option value="theory" ${s.type === 'theory' ? 'selected' : ''}>Theory</option>
+      </select>
+      <button class="delb" onclick="this.parentElement.remove()">×</button>
+    </div>`).join('');
+            document.getElementById('modal-y4').classList.add('open');
+        }
+        function addY4Row() {
+            const div = document.createElement('div'); div.className = 'ter'; const id = 'y' + Date.now();
+            div.innerHTML = `<input type="text" class="mi" placeholder="Subject name..." data-id="${id}" style="margin-bottom:0"><select class="mi" data-type="${id}" style="width:80px;margin-bottom:0;margin-left:4px"><option value="math">Math</option><option value="theory">Theory</option></select><button class="delb" onclick="this.parentElement.remove()">×</button>`;
+            document.getElementById('y4-edit-list').appendChild(div);
+        }
+        function saveY4Edits() {
+            const rows = document.querySelectorAll('#y4-edit-list .ter');
+            const subs = Array.from(rows).map(row => {
+                const inp = row.querySelector('input');
+                const sel = row.querySelector('select');
+                return { id: inp.dataset.id, name: inp.value, type: sel.value };
+            }).filter(s => s.name.trim());
+            SS('y4_subs', subs);
+            closeModal('modal-y4');
+            renderY4();
+        }
+
+        // ========== WEB DEV ==========
+        function setWebPlan(p) {
+            SS('webPlan', p);
+            renderWebDev();
+        }
+
+        function renderWebDev() {
+            const plan = GS('webPlan') || 'A';
+            document.getElementById('wpa').classList.toggle('sel', plan === 'A');
+            document.getElementById('wpb').classList.toggle('sel', plan === 'B');
+            const cont = document.getElementById('wd-content');
+            if (plan === 'A') {
+                const done = PHA_MODS.filter(m => GS('wd_A_' + m) === 'done').length;
+                const inp = PHA_MODS.filter(m => GS('wd_A_' + m) === 'inprog').length;
+                const pct = Math.round(done / PHA_MODS.length * 100);
+                cont.innerHTML = `
+      <div class="goal-section" style="margin-bottom:1rem">
+        <div class="goal-top"><span class="goal-lbl">PH Level 2 — Overall progress</span><span class="goal-pct">${pct}%</span></div>
+        <div class="pb" style="height:7px"><div class="pbf" style="width:${pct}%;background:var(--pu)"></div></div>
+        <div style="font-size:.7rem;color:var(--mu);margin-top:.3rem">${done} done · ${inp} in progress · ${PHA_MODS.length - done - inp} remaining</div>
+      </div>
+      <div class="card">
+        <div class="ch"><div class="ct">Module Tracker</div><div class="cs" style="margin-left:auto;font-size:.7rem;color:var(--mu)">Click: none → in progress → done</div></div>
+        <div class="cb">
+          <div class="mods">${PHA_MODS.map(m => {
+                    const s = GS('wd_A_' + m) || 'none';
+                    return `<div class="mod ${s === 'done' ? 'done' : s === 'inprog' ? 'inprog' : ''}" onclick="cycleWdMod('A','${m}')">${m}</div>`;
+                }).join('')}</div>
+        </div>
+      </div>`;
+            } else {
+                let totalM = 0, doneM = 0;
+                PHB_PHASES.forEach(ph => { totalM += ph.mods.length; ph.mods.forEach(m => { if (GS('wd_B_' + m) === 'done') doneM++; }); });
+                const pct = Math.round(doneM / totalM * 100);
+                const totalH = 100, donePct = pct;
+                cont.innerHTML = `
+      <div class="goal-section" style="margin-bottom:1rem">
+        <div class="goal-top"><span class="goal-lbl">Udemy MERN — Overall (100 hours)</span><span class="goal-pct">${pct}%</span></div>
+        <div class="pb" style="height:7px"><div class="pbf" style="width:${pct}%;background:var(--g)"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem">
+        <span style="font-size:.72rem;color:var(--mu)">Hours completed:</span>
+        <input type="number" class="ni" id="wd-hours" value="${GS('wd_hours') || 0}" min="0" max="100" oninput="SS('wd_hours',this.value)" style="width:70px">
+        <span style="font-size:.72rem;color:var(--mu)">/ 100</span>
+      </div>
+      ${PHB_PHASES.map(ph => {
+                    const phDone = ph.mods.filter(m => GS('wd_B_' + m) === 'done').length;
+                    const phPct = Math.round(phDone / ph.mods.length * 100);
+                    return `<div class="psec">
+          <div class="plbl">${ph.name} <span style="margin-left:.5rem;font-family:'JetBrains Mono',monospace">${phDone}/${ph.mods.length}</span></div>
+          <div class="pb"><div class="pbf" style="width:${phPct}%;background:var(--g)"></div></div>
+          <div class="mods">${ph.mods.map(m => {
+                        const s = GS('wd_B_' + m) || 'none';
+                        return `<div class="mod ${s === 'done' ? 'done' : s === 'inprog' ? 'inprog' : ''}" onclick="cycleWdMod('B','${m}')">${m}</div>`;
+                    }).join('')}</div>
+        </div>`;
+                }).join('')}`;
+            }
+            // Session
+            const data = TD();
+            if (data.sess_done) document.getElementById('sess-chk') && document.getElementById('sess-chk').classList.add('done');
+            const note = GS('sess_note_' + TK()) || '';
+            document.getElementById('sess-note') && (document.getElementById('sess-note').value = note);
+        }
+
+        function cycleWdMod(plan, mod) {
+            const states = ['none', 'inprog', 'done'];
+            const cur = GS('wd_' + plan + '_' + mod) || 'none';
+            SS('wd_' + plan + '_' + mod, states[(states.indexOf(cur) + 1) % 3]);
+            renderWebDev();
+        }
+
+        function toggleSess(el) {
+            el.classList.toggle('done');
+            const data = TD(); data.sess_done = el.classList.contains('done'); SVD(data);
+        }
+        function saveSessNote() {
+            SS('sess_note_' + TK(), document.getElementById('sess-note').value);
+            const b = document.querySelector('#page-webdev .svbtn'); const o = b.textContent;
+            b.textContent = '✓ Saved'; setTimeout(() => b.textContent = o, 1500);
+        }
+
+        // ========== FREELANCING ==========
+        function getSteps() { return GS('free_steps') || [...DEFAULT_STEPS]; }
+        function renderFree() {
+            const steps = getSteps(), data = TD();
+            const saved = GS('earn_log') || [];
+            const total = saved.reduce((s, e) => s + parseFloat(e.amount || 0), 0);
+            const pct = Math.min(100, Math.round(total / 5000 * 100));
+            document.getElementById('total-earned').textContent = '$' + total.toFixed(2);
+            document.getElementById('earn-bar').style.width = pct + '%';
+            document.getElementById('earn-pct-lbl').textContent = `$${total.toFixed(2)} / $5,000 — ${pct}%`;
+            // Steps
+            document.getElementById('free-steps').innerHTML = steps.map((s, i) => `
+    <div class="srow">
+      <span class="snum">${i + 1}.</span>
+      <span class="sinp">${s}</span>
+      <div class="schk ${(data['fs_' + i]) ? 'done' : ''}" onclick="toggleStep(${i},this)"><div class="cm" style="display:${data['fs_' + i] ? 'block' : 'none'};width:8px;height:5px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px)"></div></div>
+    </div>`).join('');
+            // Earnings log
+            const el = document.getElementById('earn-list');
+            if (saved.length === 0) {
+                el.innerHTML = '<div style="padding:1rem 1.2rem;color:var(--mu);font-size:.82rem">No earnings logged yet. First dollar incoming.</div>';
+            } else {
+                el.innerHTML = [...saved].reverse().slice(0, 10).map(e => `
+      <div class="ent-row">
+        <span style="color:var(--mu);font-family:'JetBrains Mono',monospace;font-size:.72rem">${e.date}</span>
+        <span style="flex:1;margin:0 .75rem">${e.source || '—'}</span>
+        <span style="color:var(--g);font-family:'JetBrains Mono',monospace;font-weight:700">+$${parseFloat(e.amount).toFixed(2)}</span>
+      </div>`).join('');
+            }
+            // Platform stats
+            document.getElementById('fiv-range').value = GS('fiv_str') || 0;
+            updatePlatStat('fiv');
+            document.getElementById('upw-range').value = GS('upw_str') || 0;
+            updatePlatStat('upw');
+            document.getElementById('fiv-note').value = GS('fiv_note') || '';
+            document.getElementById('upw-note').value = GS('upw_note') || '';
+        }
+
+        function toggleStep(i, el) {
+            el.classList.toggle('done');
+            const data = TD(); data['fs_' + i] = el.classList.contains('done'); SVD(data);
+            el.querySelector('.cm').style.display = el.classList.contains('done') ? 'block' : 'none';
+        }
+
+        function logEarning() {
+            const amt = parseFloat(document.getElementById('earn-inp').value);
+            const src = document.getElementById('earn-src').value;
+            if (!amt || amt <= 0) { alert('Enter a valid amount.'); return; }
+            const log = GS('earn_log') || [];
+            log.push({ date: new Date().toLocaleDateString(), amount: amt, source: src });
+            SS('earn_log', log);
+            document.getElementById('earn-inp').value = '';
+            document.getElementById('earn-src').value = '';
+            renderFree();
+        }
+
+        function updatePlatStat(p) {
+            const v = document.getElementById(p + '-range').value;
+            SS(p + '_str', v);
+            document.getElementById(p + '-str').textContent = v + '%';
+            document.getElementById(p + '-bar').style.width = v + '%';
+        }
+        function savePlatNotes(p) {
+            SS(p + '_note', document.getElementById(p + '-note').value);
+        }
+
+        function openEditSteps() {
+            const steps = getSteps();
+            document.getElementById('steps-edit-list').innerHTML = steps.map((s, i) => `
+    <div class="ter"><input type="text" class="mi" value="${s}" data-idx="${i}" style="margin-bottom:0"><button class="delb" onclick="this.parentElement.remove()">×</button></div>`).join('');
+            document.getElementById('modal-steps').classList.add('open');
+        }
+        function saveStepEdits() {
+            const inputs = document.querySelectorAll('#steps-edit-list input');
+            SS('free_steps', Array.from(inputs).map(i => i.value).filter(v => v.trim()));
+            closeModal('modal-steps');
+            renderFree();
+        }
+
+        // ========== EXERCISE ==========
+        function renderExer() {
+            const data = TD();
+            const exData = GS('ex_' + TK()) || {};
+            // Inputs
+            document.getElementById('pu-today').value = exData.pu || '';
+            document.getElementById('pu-best').value = exData.best || '';
+            document.getElementById('cal-inp').value = exData.cal || '';
+            document.getElementById('prot-inp').value = exData.prot || '';
+            document.getElementById('wt-inp').value = exData.wt || '';
+            // Metrics
+            const best = parseInt(exData.best) || 0;
+            const pct = Math.min(100, Math.round(best / 100 * 100));
+            document.getElementById('ex-today-pu').textContent = exData.pu || 0;
+            document.getElementById('ex-best').textContent = best || 0;
+            document.getElementById('ex-cal').textContent = exData.cal || '—';
+            document.getElementById('pu-goal-pct').textContent = best + ' / 100';
+            document.getElementById('pu-goal-bar').style.width = pct + '%';
+            // Streak
+            let streak = 0; const day = getDN();
+            for (let i = day - 1; i >= 1; i--) {
+                const d = GS('ex_' + getDayKey(i));
+                if (d && d.done) { streak++; } else break;
+            }
+            document.getElementById('ex-streak').textContent = streak;
+            // Done state
+            if (exData.done) document.getElementById('ex-done-row').classList.add('done');
+            else document.getElementById('ex-done-row').classList.remove('done');
+            // Exercise checklist
+            const exs = DEFAULT_EX;
+            document.getElementById('ex-list').innerHTML = exs.map(e => `
+    <div class="tr ${exData['ex_' + e.id] ? 'done' : ''}" onclick="toggleEx('${e.id}',this)">
+      <div class="chk"><div class="cm"></div></div>
+      <div><div class="tl">${e.label}</div><div class="tn">${e.note}</div></div>
+    </div>`).join('');
+        }
+
+        function getDayKey(n) {
+            const s = GS('startDate'); if (!s) return '';
+            const d = new Date(s); d.setDate(d.getDate() + n - 1);
+            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        }
+
+        function toggleExDone() {
+            const el = document.getElementById('ex-done-row');
+            el.classList.toggle('done');
+            const exData = GS('ex_' + TK()) || {};
+            exData.done = el.classList.contains('done');
+            SS('ex_' + TK(), exData);
+        }
+
+        function toggleEx(id, el) {
+            el.classList.toggle('done');
+            const exData = GS('ex_' + TK()) || {};
+            exData['ex_' + id] = el.classList.contains('done');
+            SS('ex_' + TK(), exData);
+        }
+
+        function saveExData() {
+            const exData = GS('ex_' + TK()) || {};
+            exData.pu = document.getElementById('pu-today').value;
+            exData.best = document.getElementById('pu-best').value;
+            exData.cal = document.getElementById('cal-inp').value;
+            exData.prot = document.getElementById('prot-inp').value;
+            exData.wt = document.getElementById('wt-inp').value;
+            SS('ex_' + TK(), exData);
+            renderExer();
+        }
+
+        // ========== HABITS PAGE ==========
+        function renderHabits() {
+            const bonus = GS('bonus_habit') || { name: 'Read 10 pages of any book', sub: 'Small daily input. Compounding over 90 days.' };
+            document.getElementById('bonus-title').textContent = bonus.name;
+            document.getElementById('bonus-sub').textContent = bonus.sub;
+            document.getElementById('bonus-task-label').textContent = 'Done today';
+            const data = TD();
+            if (data.bonus) document.getElementById('bonus-row').classList.add('done');
+            else document.getElementById('bonus-row').classList.remove('done');
+            // Streak
+            const day = getDN(); let streak = 0, full = 0, partial = 0, missed = 0;
+            const tasks = getTasks(); const reqIds = tasks.filter(t => t.req).map(t => t.id);
+            for (let i = day - 1; i >= 1; i--) {
+                const d = getDD(i);
+                if (!d) { missed++; streak = 0; continue; }
+                const cnt = reqIds.filter(id => d[id]).length;
+                if (cnt === reqIds.length) { full++; streak++; }
                 else if (cnt > 0) { partial++; streak = 0; }
                 else { missed++; streak = 0; }
             }
-
-            document.getElementById('streak-num').textContent = streak;
-            document.getElementById('stat-streak').textContent = streak;
-            document.getElementById('total-complete').textContent = complete;
-            document.getElementById('total-partial').textContent = partial;
-            document.getElementById('total-missed').textContent = missed;
-        }
-
-        function buildGrid() {
-            const grid = document.getElementById('day-grid');
-            const day = getDayNumber();
-            grid.innerHTML = '';
+            document.getElementById('hab-streak').textContent = streak;
+            document.getElementById('hab-full').textContent = full;
+            document.getElementById('hab-partial').textContent = partial;
+            document.getElementById('hab-missed').textContent = missed;
+            // Bonus streak
+            let bs = 0;
+            for (let i = day - 1; i >= 1; i--) { const d = getDD(i); if (d && d.bonus) bs++; else break; }
+            document.getElementById('bonus-streak').textContent = bs + ' streak';
+            // Grid
+            const grid = document.getElementById('day-grid'); grid.innerHTML = '';
             for (let i = 1; i <= 90; i++) {
                 const cell = document.createElement('div');
-                cell.className = 'day-cell';
+                cell.style.cssText = 'aspect-ratio:1;border-radius:3px;border:1px solid var(--b1);background:var(--bg);cursor:default;transition:transform .1s';
                 cell.title = 'Day ' + i;
-                if (i === day) cell.classList.add('today');
-                else if (i > day) cell.classList.add('future');
+                cell.onmouseenter = () => cell.style.transform = 'scale(1.2)';
+                cell.onmouseleave = () => cell.style.transform = 'scale(1)';
+                if (i === day) { cell.style.border = '2px solid var(--text)'; }
+                else if (i > day) { cell.style.opacity = '.25'; }
                 else {
-                    const d = getDayData(i);
-                    if (d === null) { cell.classList.add('missed'); }
+                    const d = getDD(i);
+                    if (!d) { cell.style.background = 'var(--rdim)'; }
                     else {
-                        const cnt = ALL_REQUIRED.filter(id => d[id]).length;
-                        if (cnt === ALL_REQUIRED.length) cell.classList.add('complete');
-                        else if (cnt > 0) cell.classList.add('partial');
-                        else cell.classList.add('missed');
+                        const cnt = reqIds.filter(id => d[id]).length;
+                        if (cnt === reqIds.length) cell.style.background = 'var(--g)';
+                        else if (cnt > 0) { cell.style.background = '#854d0e'; }
+                        else cell.style.background = 'var(--rdim)';
                     }
                 }
                 grid.appendChild(cell);
             }
         }
 
-        function checkPunishment() {
-            const day = getDayNumber();
-            if (day <= 1) return;
-            const yData = getDayData(day - 1);
-            const banner = document.getElementById('punishment-banner');
-            if (!yData) {
-                let consecMissed = 0;
-                for (let i = day - 1; i >= 1; i--) {
-                    const d = getDayData(i);
-                    if (!d || ALL_REQUIRED.filter(id => d[id]).length === 0) consecMissed++;
-                    else break;
-                }
-                banner.style.display = 'block';
-                const texts = [
-                    '50 extra push-ups right now, before you touch anything else today.',
-                    '100 push-ups + post in boys group: "Boys I slipped. Watching me."',
-                    'Delete Facebook and YouTube apps for 48 hours. Right now.',
-                    'Send current shirtless photo to boys group with your current day count.',
-                    'Clock resets. You restart from Day 1 today. Update your start date.'
-                ];
-                const idx = Math.min(consecMissed - 1, 4);
-                document.getElementById('punishment-text').textContent = texts[idx];
-            } else {
-                const cnt = ALL_REQUIRED.filter(id => yData[id]).length;
-                if (cnt < ALL_REQUIRED.length) {
-                    banner.style.display = 'block';
-                    const missed = ALL_REQUIRED.filter(id => !yData[id]);
-                    document.getElementById('punishment-text').textContent = `Yesterday was partial. You missed ${missed.length} task(s). Those carry forward — do them first before marking today's tasks.`;
-                } else {
-                    banner.style.display = 'none';
-                }
-            }
+        function toggleBonus() {
+            const el = document.getElementById('bonus-row');
+            el.classList.toggle('done');
+            const data = TD(); data.bonus = el.classList.contains('done'); SVD(data);
+            renderHabits();
         }
 
-        function saveLog() {
-            const val = document.getElementById('night-log-text').value;
-            const data = getTodayData();
-            data['log'] = val;
-            saveTodayData(data);
-            const btn = document.querySelector('.save-log-btn');
-            btn.textContent = '✓ Saved';
-            setTimeout(() => btn.textContent = 'Save log', 1500);
+        function openEditBonus() {
+            const bonus = GS('bonus_habit') || { name: 'Read 10 pages of any book', sub: 'Small daily input.' };
+            document.getElementById('bonus-name-inp').value = bonus.name;
+            document.getElementById('bonus-sub-inp').value = bonus.sub;
+            document.getElementById('modal-bonus').classList.add('open');
+        }
+        function saveBonusEdit() {
+            SS('bonus_habit', { name: document.getElementById('bonus-name-inp').value || 'Bonus habit', sub: document.getElementById('bonus-sub-inp').value || '' });
+            closeModal('modal-bonus');
+            renderHabits();
         }
 
-        function confirmReset() {
-            if (confirm('This resets everything — all progress, all days. Are you sure?')) {
-                localStorage.clear();
-                location.reload();
-            }
-        }
+        // ========== UTILS ==========
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function confirmReset() { if (confirm('Delete all data and restart?')) { localStorage.clear(); location.reload(); } }
 
-        function updateHeaderDate() {
-            const d = new Date();
-            const options = { weekday: 'long', day: 'numeric', month: 'long' };
-            document.getElementById('today-date-display').textContent = d.toLocaleDateString('en-US', options);
-        }
-
-        function init() {
-            const start = getStartDate();
-            if (!start) {
-                document.getElementById('setup-screen').style.display = 'flex';
-                document.getElementById('app').style.display = 'none';
-                const inp = document.getElementById('start-date');
-                inp.value = new Date().toISOString().split('T')[0];
-                return;
-            }
-
-            document.getElementById('setup-screen').style.display = 'none';
-            document.getElementById('app').style.display = 'block';
-
-            const day = getDayNumber();
-            document.getElementById('header-day-title').textContent = `Day ${day} of 90`;
-            document.getElementById('progress-label').textContent = `Day ${day} / 90`;
-            document.getElementById('progress-pct').textContent = Math.round(day / 90 * 100) + '%';
-            document.getElementById('progress-fill').style.width = Math.round(day / 90 * 100) + '%';
-
-            updateHeaderDate();
-            updatePhaseContent(day);
-            loadTodayChecks();
-            checkPunishment();
-            updateStats();
-            buildGrid();
-
-            const data = getTodayData();
-            checkDayComplete(data);
-        }
-
+        // ========== START ==========
         window.addEventListener('load', init);
     </script>
 </body>
