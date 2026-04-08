@@ -1,222 +1,1300 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atomic - Habit Tracker</title>
-    <link rel="stylesheet" href="style.css">
+    <title>90-Day Discipline Tracker</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap');
+
+        :root {
+            --bg: #0d0d0d;
+            --surface: #141414;
+            --surface2: #1a1a1a;
+            --border: #2a2a2a;
+            --border2: #333;
+            --text: #e8e8e8;
+            --muted: #666;
+            --muted2: #444;
+            --green: #22c55e;
+            --green-dim: #16783a;
+            --green-bg: #0a1f10;
+            --red: #ef4444;
+            --red-dim: #7f1d1d;
+            --red-bg: #1a0808;
+            --amber: #f59e0b;
+            --amber-bg: #1a1200;
+            --blue: #3b82f6;
+            --blue-bg: #0a0f1a;
+            --purple: #a855f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* SETUP SCREEN */
+        #setup-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .setup-box {
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 16px;
+            padding: 3rem;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .setup-box h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .setup-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .setup-box label {
+            display: block;
+            text-align: left;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .setup-box input[type="date"] {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.5rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .setup-box input[type="date"]:focus {
+            border-color: var(--green);
+        }
+
+        .btn-start {
+            width: 100%;
+            background: var(--green);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            padding: 0.9rem;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn-start:hover {
+            opacity: 0.9;
+        }
+
+        .btn-start:active {
+            transform: scale(0.99);
+        }
+
+        /* MAIN APP */
+        #app {
+            display: none;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left h2 {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .header-left h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .stat-pill {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.4rem 0.8rem;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .stat-pill .val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-pill .lbl {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .phase-tag {
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* PUNISHMENT BANNER */
+        #punishment-banner {
+            background: var(--red-bg);
+            border-bottom: 2px solid var(--red);
+            padding: 1rem 2rem;
+            display: none;
+        }
+
+        .punishment-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--red);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .punishment-text {
+            font-size: 0.95rem;
+            color: #fca5a5;
+            line-height: 1.5;
+        }
+
+        /* PROGRESS BAR */
+        .progress-section {
+            padding: 1.5rem 2rem 0;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-meta span {
+            font-size: 0.8rem;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-track {
+            height: 6px;
+            background: var(--surface2);
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--green);
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        /* MAIN GRID */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 1.5rem;
+            padding: 1.5rem 2rem;
+            max-width: 1200px;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* DAILY TASKS */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h3 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .section-header .line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .habit-group {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .habit-group-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .habit-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .habit-group-title {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .habit-group-sub {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-left: auto;
+        }
+
+        .habit-group-progress {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mini-dots {
+            display: flex;
+            gap: 3px;
+        }
+
+        .mini-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--border2);
+            transition: background 0.3s;
+        }
+
+        .mini-dot.done {
+            background: var(--green);
+        }
+
+        .task-item {
+            padding: 0.85rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-item:hover {
+            background: var(--surface2);
+        }
+
+        .task-item.optional {
+            opacity: 0.7;
+        }
+
+        .custom-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border2);
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            pointer-events: none;
+        }
+
+        .task-item.checked .custom-check {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .check-mark {
+            display: none;
+            width: 10px;
+            height: 7px;
+            position: relative;
+        }
+
+        .check-mark::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 3px;
+            width: 4px;
+            height: 2px;
+            background: #000;
+            transform: rotate(45deg);
+            transform-origin: right bottom;
+        }
+
+        .check-mark::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 7px;
+            height: 2px;
+            background: #000;
+            transform: rotate(-45deg);
+            transform-origin: right bottom;
+        }
+
+        .task-item.checked .check-mark {
+            display: block;
+        }
+
+        .task-item.checked .task-name {
+            color: var(--muted);
+            text-decoration: line-through;
+        }
+
+        .task-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.4;
+            transition: color 0.2s;
+        }
+
+        .task-note {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 2px;
+            line-height: 1.5;
+        }
+
+        .optional-badge {
+            font-size: 0.6rem;
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 4px;
+            padding: 1px 5px;
+            color: var(--muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        /* DAY COMPLETE STATE */
+        .day-complete-banner {
+            background: var(--green-bg);
+            border: 1px solid var(--green-dim);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            display: none;
+            margin-bottom: 1rem;
+        }
+
+        .day-complete-banner h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--green);
+            margin-bottom: 0.3rem;
+        }
+
+        .day-complete-banner p {
+            color: #86efac;
+            font-size: 0.85rem;
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+
+        .panel-card h4 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* STREAK */
+        .streak-display {
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .streak-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--amber);
+            line-height: 1;
+        }
+
+        .streak-label {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 0.25rem;
+        }
+
+        .streak-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .streak-stat {
+            text-align: center;
+        }
+
+        .streak-stat .val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .streak-stat .lbl {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* 90-DAY GRID */
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            position: relative;
+            cursor: default;
+            transition: transform 0.1s;
+        }
+
+        .day-cell:hover {
+            transform: scale(1.2);
+            z-index: 10;
+        }
+
+        .day-cell.complete {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .day-cell.partial {
+            background: #854d0e;
+            border-color: var(--amber);
+        }
+
+        .day-cell.missed {
+            background: var(--red-dim);
+            border-color: var(--red);
+        }
+
+        .day-cell.today {
+            border: 2px solid var(--text);
+        }
+
+        .day-cell.future {
+            opacity: 0.3;
+        }
+
+        /* TODAY NOTES */
+        .night-log {
+            width: 100%;
+            background: var(--bg);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem;
+            padding: 0.75rem;
+            resize: vertical;
+            min-height: 100px;
+            outline: none;
+            line-height: 1.6;
+            transition: border-color 0.2s;
+        }
+
+        .night-log:focus {
+            border-color: var(--green-dim);
+        }
+
+        .night-log::placeholder {
+            color: var(--muted2);
+        }
+
+        .save-log-btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            background: var(--surface2);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.6rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            letter-spacing: 0.03em;
+        }
+
+        .save-log-btn:hover {
+            background: var(--border);
+        }
+
+        /* PUNISHMENTS LIST */
+        .punishment-list {
+            list-style: none;
+        }
+
+        .punishment-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8rem;
+            display: flex;
+            gap: 0.5rem;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+
+        .punishment-list li:last-child {
+            border-bottom: none;
+        }
+
+        .punishment-list .p-trigger {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--red);
+            background: var(--red-bg);
+            border: 1px solid var(--red-dim);
+            border-radius: 4px;
+            padding: 1px 5px;
+            flex-shrink: 0;
+            height: fit-content;
+            margin-top: 2px;
+        }
+
+        /* RESET BTN */
+        .reset-btn {
+            background: transparent;
+            border: 1px solid var(--border2);
+            border-radius: 6px;
+            color: var(--muted);
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .today-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+    </style>
 </head>
+
 <body>
-    <!-- Main Container -->
-    <div class="app-container">
-        
-        <!-- Header Section -->
-        <header class="header">
-            <div class="header-content">
-                <div class="branding">
-                    <div class="logo">
-                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                            <circle cx="16" cy="16" r="14" stroke="url(#gradient)" stroke-width="3"/>
-                            <circle cx="16" cy="16" r="6" fill="url(#gradient)"/>
-                            <defs>
-                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" style="stop-color:#6366f1"/>
-                                    <stop offset="100%" style="stop-color:#8b5cf6"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <h1>Atomic</h1>
-                </div>
-                <p class="tagline">Small habits. Remarkable results.</p>
-            </div>
-        </header>
 
-        <!-- Stats Dashboard -->
-        <section class="stats-section">
-            <div class="stats-grid">
-                
-                <!-- Circular Progress -->
-                <div class="stat-card stat-card-main">
-                    <div class="circular-progress">
-                        <svg class="progress-ring" width="140" height="140">
-                            <circle class="progress-ring-circle-bg" cx="70" cy="70" r="60"/>
-                            <circle class="progress-ring-circle" cx="70" cy="70" r="60"/>
-                        </svg>
-                        <div class="progress-text">
-                            <span class="progress-number" id="completionRate">0</span>
-                            <span class="progress-label">%</span>
-                        </div>
-                    </div>
-                    <h3>Today's Progress</h3>
-                    <p class="stat-description">Keep the momentum going</p>
-                </div>
-
-                <!-- Active Habits -->
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                            <polyline points="22 4 12 14.01 9 11.01"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <h4 id="activeHabits">0</h4>
-                        <p>Active Habits</p>
-                    </div>
-                </div>
-
-                <!-- Best Streak -->
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <h4 id="bestStreak">0</h4>
-                        <p>Best Streak</p>
-                    </div>
-                </div>
-
-                <!-- Completed Today -->
-                <div class="stat-card">
-                    <div class="stat-icon" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="9 11 12 14 22 4"/>
-                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                        </svg>
-                    </div>
-                    <div class="stat-content">
-                        <h4 id="completedToday">0</h4>
-                        <p>Completed Today</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Main Content Area -->
-        <main class="main-content">
-            
-            <!-- Controls Bar -->
-            <div class="controls-bar">
-                <h2>Your Habits</h2>
-                <button class="btn-primary" id="addHabitBtn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="12" y1="5" x2="12" y2="19"/>
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                    Add Habit
-                </button>
-            </div>
-
-            <!-- Habits Grid -->
-            <div class="habits-grid" id="habitsGrid">
-                <!-- Habit cards will be dynamically inserted here -->
-            </div>
-
-            <!-- Empty State -->
-            <div class="empty-state" id="emptyState">
-                <div class="empty-icon">
-                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="8" x2="12" y2="12"/>
-                        <line x1="12" y1="16" x2="12.01" y2="16"/>
-                    </svg>
-                </div>
-                <h3>No habits yet</h3>
-                <p>Start building your atomic habits today.<br>Small changes, remarkable results.</p>
-                <button class="btn-primary" onclick="document.getElementById('addHabitBtn').click()">
-                    Create Your First Habit
-                </button>
-            </div>
-
-        </main>
-
-    </div>
-
-    <!-- Add Habit Modal -->
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal">
-            <div class="modal-header">
-                <h2>Create New Habit</h2>
-                <button class="close-btn" id="closeModal">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"/>
-                        <line x1="6" y1="6" x2="18" y2="18"/>
-                    </svg>
-                </button>
-            </div>
-            
-            <form class="modal-body" id="habitForm">
-                
-                <!-- Habit Title -->
-                <div class="form-group">
-                    <label for="habitTitle">Habit Name</label>
-                    <input 
-                        type="text" 
-                        id="habitTitle" 
-                        placeholder="e.g., Read 10 pages"
-                        required
-                        maxlength="50"
-                    >
-                </div>
-
-                <!-- Habit Type -->
-                <div class="form-group">
-                    <label>Habit Type</label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="habitType" value="good" checked>
-                            <span class="radio-custom radio-good">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                            </span>
-                            <span class="radio-text">
-                                <strong>Build</strong>
-                                <small>A habit to develop</small>
-                            </span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="habitType" value="bad">
-                            <span class="radio-custom radio-bad">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                                    <line x1="18" y1="6" x2="6" y2="18"/>
-                                    <line x1="6" y1="6" x2="18" y2="18"/>
-                                </svg>
-                            </span>
-                            <span class="radio-text">
-                                <strong>Break</strong>
-                                <small>A habit to quit</small>
-                            </span>
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Implementation Intention (Cue) -->
-                <div class="form-group">
-                    <label for="habitCue">Implementation Intention</label>
-                    <input 
-                        type="text" 
-                        id="habitCue" 
-                        placeholder="After I [CURRENT HABIT], I will [NEW HABIT]"
-                        maxlength="100"
-                    >
-                    <small class="form-hint">Example: "After I pour my morning coffee, I will read for 10 minutes"</small>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="form-actions">
-                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
-                    <button type="submit" class="btn-primary">Create Habit</button>
-                </div>
-
-            </form>
+    <!-- SETUP SCREEN -->
+    <div id="setup-screen">
+        <div class="setup-box">
+            <h1>90-Day<br>Discipline</h1>
+            <p style="margin-top:0.5rem;">Pick your start date. Every day you open this, it knows exactly where you are
+                and what you owe.</p>
+            <label for="start-date">Challenge start date</label>
+            <input type="date" id="start-date">
+            <button class="btn-start" onclick="startChallenge()">Lock it in →</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <!-- MAIN APP -->
+    <div id="app">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
+                <h2>90-Day Discipline Tracker</h2>
+                <h1 id="header-day-title">Day 1 of 90</h1>
+            </div>
+            <div class="header-actions">
+                <span class="today-date" id="today-date-display"></span>
+                <div class="stat-pill">
+                    <div class="val" id="stat-done">0</div>
+                    <div class="lbl">Done</div>
+                </div>
+                <div class="stat-pill">
+                    <div class="val" id="stat-streak" style="color:var(--amber)">0</div>
+                    <div class="lbl">Streak</div>
+                </div>
+                <div class="phase-tag" id="phase-tag">Phase 1</div>
+                <button class="reset-btn" onclick="confirmReset()">Reset</button>
+            </div>
+        </div>
+
+        <!-- PUNISHMENT BANNER -->
+        <div id="punishment-banner">
+            <div class="punishment-title">⚠ Yesterday's punishment — complete before anything else</div>
+            <div class="punishment-text" id="punishment-text"></div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="progress-section">
+            <div class="progress-meta">
+                <span id="progress-label">Day 1 / 90</span>
+                <span id="progress-pct">1%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill" style="width:1%"></div>
+            </div>
+        </div>
+
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+
+            <!-- LEFT: TASKS -->
+            <div>
+                <div class="day-complete-banner" id="day-complete-banner">
+                    <h2>Day Complete.</h2>
+                    <p>Log your 5-min night note below. Tomorrow you show up again.</p>
+                </div>
+
+                <!-- Exercise -->
+                <div class="habit-group" id="group-exercise">
+                    <div class="habit-group-header">
+                        <div class="habit-icon" style="background:#0a1f10;">💪</div>
+                        <div>
+                            <div class="habit-group-title">Exercise</div>
+                            <div class="task-note" style="margin-top:2px">Morning block · Before phone</div>
+                        </div>
+                        <div class="habit-group-progress" style="margin-left:auto">
+                            <div class="mini-dots" id="dots-exercise"></div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="exercise" data-id="e1" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name">No phone for 30 min after waking</div>
+                            <div class="task-note">Phone face-down. Water first. This is the hardest one on day 1.</div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="exercise" data-id="e2" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name" id="exercise-label">Push-ups (Phase 1: 3 × 10)</div>
+                            <div class="task-note" id="exercise-note">Standard form. Full range. Count every rep
+                                honestly.</div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="exercise" data-id="e3" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name" id="extra-exercise-label">Plank hold (30 sec)</div>
+                            <div class="task-note" id="extra-exercise-note">Core tight. Hips level. Breathe.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Study -->
+                <div class="habit-group" id="group-study">
+                    <div class="habit-group-header">
+                        <div class="habit-icon" style="background:#0a0f1a;">📐</div>
+                        <div>
+                            <div class="habit-group-title">BBA Study</div>
+                            <div class="task-note" style="margin-top:2px">Before the day eats your time</div>
+                        </div>
+                        <div class="habit-group-progress" style="margin-left:auto">
+                            <div class="mini-dots" id="dots-study"></div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="study" data-id="s1" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name" id="study-subject-label">Study block done (1.5 hrs)</div>
+                            <div class="task-note" id="study-subject-note">Phase 1: Business Math. Problems, not just
+                                reading. Chapters 1–2 this week.</div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="study" data-id="s2" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name">5 vocab words read and used</div>
+                            <div class="task-note">Read during morning routine. Write one sentence each. Anywhere —
+                                phone notes is fine.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coding -->
+                <div class="habit-group" id="group-coding">
+                    <div class="habit-group-header">
+                        <div class="habit-icon" style="background:#130a1f;">💻</div>
+                        <div>
+                            <div class="habit-group-title">Web Dev</div>
+                            <div class="task-note" style="margin-top:2px">Close-and-rewrite · No AI during practice
+                            </div>
+                        </div>
+                        <div class="habit-group-progress" style="margin-left:auto">
+                            <div class="mini-dots" id="dots-coding"></div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="coding" data-id="c1" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name" id="coding-label">Coding session done (1 hr focused)</div>
+                            <div class="task-note" id="coding-note">Timer on. Phone out of room. Pomodoro 50/10. JS
+                                fundamentals this phase.</div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="coding" data-id="c2" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name">Could explain what I coded today</div>
+                            <div class="task-note">Pause and explain rule. Say it out loud or write it. If you can't
+                                explain it, you didn't learn it.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fiverr -->
+                <div class="habit-group" id="group-fiverr">
+                    <div class="habit-group-header">
+                        <div class="habit-icon" style="background:#1a0d08;">🎯</div>
+                        <div>
+                            <div class="habit-group-title">Fiverr / Client Hunt</div>
+                            <div class="task-note" style="margin-top:2px">Optional · 20 min hard stop</div>
+                        </div>
+                        <div class="habit-group-progress" style="margin-left:auto">
+                            <div class="mini-dots" id="dots-fiverr"></div>
+                        </div>
+                    </div>
+                    <div class="task-item optional" data-group="fiverr" data-id="f1" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name" id="fiverr-label">Fiverr block done (20 min)</div>
+                            <div class="task-note" id="fiverr-note">Phase 1: Gig creation and optimization only. No
+                                hunting yet.</div>
+                        </div>
+                        <div class="optional-badge">opt</div>
+                    </div>
+                </div>
+
+                <!-- Night Log -->
+                <div class="habit-group">
+                    <div class="habit-group-header">
+                        <div class="habit-icon" style="background:#0a1200;">🌙</div>
+                        <div>
+                            <div class="habit-group-title">5-Min Night Log</div>
+                            <div class="task-note" style="margin-top:2px">Replaces planning. 3 lines max.</div>
+                        </div>
+                    </div>
+                    <div class="task-item" data-group="night" data-id="n1" onclick="toggleTask(this)">
+                        <div class="custom-check">
+                            <div class="check-mark"></div>
+                        </div>
+                        <div>
+                            <div class="task-name">Night log written (3 wins + tomorrow's 1 task)</div>
+                            <div class="task-note">No future planning beyond tomorrow. Zero motivation writing.</div>
+                        </div>
+                    </div>
+                    <div style="padding: 0.75rem 1.25rem 1.25rem;">
+                        <textarea class="night-log" id="night-log-text"
+                            placeholder="3 things done today...&#10;1 thing for tomorrow...&#10;(Nothing else. 5 lines max.)"></textarea>
+                        <button class="save-log-btn" onclick="saveLog()">Save log</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="right-panel">
+
+                <!-- Streak Card -->
+                <div class="panel-card">
+                    <h4>Current streak</h4>
+                    <div class="streak-display">
+                        <div class="streak-num" id="streak-num">0</div>
+                        <div class="streak-label">days in a row</div>
+                    </div>
+                    <div class="streak-meta">
+                        <div class="streak-stat">
+                            <div class="val" id="total-complete" style="color:var(--green)">0</div>
+                            <div class="lbl">Full days</div>
+                        </div>
+                        <div class="streak-stat">
+                            <div class="val" id="total-partial" style="color:var(--amber)">0</div>
+                            <div class="lbl">Partial</div>
+                        </div>
+                        <div class="streak-stat">
+                            <div class="val" id="total-missed" style="color:var(--red)">0</div>
+                            <div class="lbl">Missed</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 90-Day Grid -->
+                <div class="panel-card">
+                    <h4>90-day map</h4>
+                    <div class="day-grid" id="day-grid"></div>
+                    <div style="display:flex; gap:1rem; margin-top:0.75rem; flex-wrap:wrap;">
+                        <span
+                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
+                                style="width:8px;height:8px;border-radius:2px;background:var(--green);display:inline-block;"></span>Complete</span>
+                        <span
+                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
+                                style="width:8px;height:8px;border-radius:2px;background:#854d0e;display:inline-block;"></span>Partial</span>
+                        <span
+                            style="font-size:0.65rem; color:var(--muted); display:flex; align-items:center; gap:4px;"><span
+                                style="width:8px;height:8px;border-radius:2px;background:var(--red-dim);display:inline-block;"></span>Missed</span>
+                    </div>
+                </div>
+
+                <!-- Punishments -->
+                <div class="panel-card">
+                    <h4>Punishment system</h4>
+                    <ul class="punishment-list">
+                        <li><span class="p-trigger">1 skip</span>50 extra push-ups next morning before anything else.
+                        </li>
+                        <li><span class="p-trigger">2 skip</span>100 push-ups + post in boys group: "Boys I slipped.
+                            Watching me."</li>
+                        <li><span class="p-trigger">3 skip</span>Delete Facebook and YouTube apps for 48 hours. No
+                            exceptions.</li>
+                        <li><span class="p-trigger">4 skip</span>Send current shirtless photo to boys group with "Day
+                            [X] — I gave up."</li>
+                        <li><span class="p-trigger">5 skip</span>Restart the 90-day challenge from Day 1. Clock resets.
+                        </li>
+                        <li><span class="p-trigger">partial</span>The missed task carries forward as your first task
+                            tomorrow morning.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const TASKS_CONFIG = {
+            exercise: ['e1', 'e2', 'e3'],
+            study: ['s1', 's2'],
+            coding: ['c1', 'c2'],
+            fiverr: ['f1'],
+            night: ['n1']
+        };
+
+        const ALL_REQUIRED = ['e1', 'e2', 'e3', 's1', 's2', 'c1', 'c2', 'n1'];
+
+        function getStorage(key, def) {
+            try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : def; }
+            catch (e) { return def; }
+        }
+
+        function setStorage(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { }
+        }
+
+        function getStartDate() { return getStorage('habit_start', null); }
+        function getDayNumber() {
+            const start = getStartDate();
+            if (!start) return 1;
+            const diff = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(start).setHours(0, 0, 0, 0)) / 86400000);
+            return Math.max(1, Math.min(90, diff + 1));
+        }
+
+        function getTodayKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        }
+
+        function getYesterdayKey() {
+            const d = new Date(); d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        }
+
+        function getTodayData() { return getStorage('day_' + getTodayKey(), {}); }
+        function saveTodayData(data) { setStorage('day_' + getTodayKey(), data); }
+
+        function getDayData(dayNum) {
+            const start = getStartDate();
+            if (!start) return {};
+            const d = new Date(start);
+            d.setDate(d.getDate() + dayNum - 1);
+            const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+            return getStorage('day_' + key, null);
+        }
+
+        function startChallenge() {
+            const val = document.getElementById('start-date').value;
+            if (!val) { alert('Pick a start date.'); return; }
+            setStorage('habit_start', val);
+            init();
+        }
+
+        function getPhase(day) {
+            if (day <= 30) return 1;
+            if (day <= 60) return 2;
+            return 3;
+        }
+
+        function updatePhaseContent(day) {
+            const phase = getPhase(day);
+            const week = Math.ceil(day / 7);
+
+            // Phase tag
+            const tag = document.getElementById('phase-tag');
+            if (phase === 1) { tag.textContent = 'Phase 1 · Foundation'; tag.style.background = '#0a1f10'; tag.style.color = 'var(--green)'; }
+            else if (phase === 2) { tag.textContent = 'Phase 2 · Build'; tag.style.background = 'var(--blue-bg)'; tag.style.color = 'var(--blue)'; }
+            else { tag.textContent = 'Phase 3 · Advance'; tag.style.background = 'var(--amber-bg)'; tag.style.color = 'var(--amber)'; }
+
+            // Exercise labels
+            const pushupSets = week <= 1 ? '3 × 10' : week <= 2 ? '3 × 15' : week <= 3 ? '3 × 20' : week <= 4 ? '3 × 25' : week <= 5 ? '4 × 25' : week <= 6 ? '4 × 30' : week <= 7 ? '4 × 35' : week <= 8 ? '5 × 35' : week <= 9 ? '5 × 40' : '3 × max effort';
+            document.getElementById('exercise-label').textContent = `Push-ups (${pushupSets})`;
+
+            let extraLabel = 'Plank hold (30 sec)';
+            let extraNote = 'Core tight. Hips level. Breathe.';
+            if (phase === 2) { extraLabel = 'Dumbbell rows + shoulder press (3 × 10 each)'; extraNote = 'Rows: lean on chair, pull to hip. Press: slow and controlled. 10kg.'; }
+            if (phase === 3) { extraLabel = 'Full routine — push-ups + rows + press + squats + plank'; extraNote = '30 min session. 4 exercises. This is the payoff phase.'; }
+            document.getElementById('extra-exercise-label').textContent = extraLabel;
+            document.getElementById('extra-exercise-note').textContent = extraNote;
+
+            // Study labels
+            let studySubject = 'Business Math — first pass';
+            let studyNote = 'Phase 1: 2 chapters/week. Problems, not just reading.';
+            if (day > 30 && day <= 44) { studySubject = 'Management Accounting — first pass'; studyNote = 'Phase 2: chapters ' + Math.min(Math.ceil((day - 30) / 3.5) * 2 - 1, 7) + '. Last 15 min: Business Math revision.'; }
+            else if (day > 44 && day <= 60) { studySubject = 'Statistics — first pass'; studyNote = 'Phase 2: chapters ' + Math.min(Math.ceil((day - 44) / 2) * 2 - 1, 7) + '. Quick revision of prev subjects in last 15 min.'; }
+            else if (day > 60 && day <= 74) { studySubject = 'Revision — Business Math + Mgmt Accounting'; studyNote = 'Phase 3: full re-drill. 2 hrs. Weak chapters only.'; }
+            else if (day > 74) { studySubject = 'Revision — Statistics + past papers (timed)'; studyNote = 'Phase 3: timed practice. Past question papers. Exam mode.'; }
+            document.getElementById('study-subject-label').textContent = `${studySubject} (${phase === 3 ? '2 hrs' : '1.5 hrs'})`;
+            document.getElementById('study-subject-note').textContent = studyNote;
+
+            // Coding labels
+            let codingLabel = 'Coding session done (1 hr focused)';
+            let codingNote = 'JS fundamentals. Close-and-rewrite. Timer on.';
+            if (phase === 2) { codingLabel = 'Coding session done (1.5 hrs focused)'; codingNote = 'Move to DOM manipulation, then React basics. Build 1 small project/week.'; }
+            if (phase === 3) { codingLabel = 'Coding session done (1 hr minimum)'; codingNote = 'Work on portfolio project — PawDesh landing page or Figma-to-React conversion.'; }
+            document.getElementById('coding-label').textContent = codingLabel;
+            document.getElementById('coding-note').textContent = codingNote;
+
+            // Fiverr labels
+            let fiverrLabel = 'Fiverr block done (20 min)';
+            let fiverrNote = 'Phase 1: Gig creation and optimization only.';
+            if (phase === 2) { fiverrLabel = 'Sent 3 outreach messages (LinkedIn/Facebook/Discord)'; fiverrNote = 'Phase 2: Active hunting. You don\'t need full skill. Pitch + outsource if job lands.'; }
+            if (phase === 3) { fiverrLabel = 'Fiverr active only if pipeline exists'; fiverrNote = 'Phase 3: Only if a client is already in conversation. Exams come first.'; }
+            document.getElementById('fiverr-label').textContent = fiverrLabel;
+            document.getElementById('fiverr-note').textContent = fiverrNote;
+        }
+
+        function toggleTask(el) {
+            el.classList.toggle('checked');
+            const id = el.dataset.id;
+            const data = getTodayData();
+            if (el.classList.contains('checked')) data[id] = true;
+            else delete data[id];
+            saveTodayData(data);
+            updateStats();
+            checkDayComplete(data);
+        }
+
+        function loadTodayChecks() {
+            const data = getTodayData();
+            document.querySelectorAll('.task-item').forEach(el => {
+                if (data[el.dataset.id]) el.classList.add('checked');
+                else el.classList.remove('checked');
+            });
+            if (data['log']) document.getElementById('night-log-text').value = data['log'];
+        }
+
+        function checkDayComplete(data) {
+            const allDone = ALL_REQUIRED.every(id => data[id]);
+            document.getElementById('day-complete-banner').style.display = allDone ? 'block' : 'none';
+        }
+
+        function updateDots(groupId, taskIds, data) {
+            const container = document.getElementById('dots-' + groupId);
+            if (!container) return;
+            container.innerHTML = taskIds.map(id =>
+                `<div class="mini-dot ${data[id] ? 'done' : ''}"></div>`
+            ).join('');
+        }
+
+        function updateStats() {
+            const data = getTodayData();
+            const done = ALL_REQUIRED.filter(id => data[id]).length;
+            document.getElementById('stat-done').textContent = done + '/' + ALL_REQUIRED.length;
+
+            updateDots('exercise', TASKS_CONFIG.exercise, data);
+            updateDots('study', TASKS_CONFIG.study, data);
+            updateDots('coding', TASKS_CONFIG.coding, data);
+            updateDots('fiverr', TASKS_CONFIG.fiverr, data);
+
+            const day = getDayNumber();
+            let streak = 0, complete = 0, partial = 0, missed = 0;
+
+            for (let i = 1; i < day; i++) {
+                const d = getDayData(i);
+                if (d === null) { if (i < day) { missed++; streak = 0; } continue; }
+                const cnt = ALL_REQUIRED.filter(id => d[id]).length;
+                if (cnt === ALL_REQUIRED.length) { complete++; streak++; }
+                else if (cnt > 0) { partial++; streak = 0; }
+                else { missed++; streak = 0; }
+            }
+
+            document.getElementById('streak-num').textContent = streak;
+            document.getElementById('stat-streak').textContent = streak;
+            document.getElementById('total-complete').textContent = complete;
+            document.getElementById('total-partial').textContent = partial;
+            document.getElementById('total-missed').textContent = missed;
+        }
+
+        function buildGrid() {
+            const grid = document.getElementById('day-grid');
+            const day = getDayNumber();
+            grid.innerHTML = '';
+            for (let i = 1; i <= 90; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'day-cell';
+                cell.title = 'Day ' + i;
+                if (i === day) cell.classList.add('today');
+                else if (i > day) cell.classList.add('future');
+                else {
+                    const d = getDayData(i);
+                    if (d === null) { cell.classList.add('missed'); }
+                    else {
+                        const cnt = ALL_REQUIRED.filter(id => d[id]).length;
+                        if (cnt === ALL_REQUIRED.length) cell.classList.add('complete');
+                        else if (cnt > 0) cell.classList.add('partial');
+                        else cell.classList.add('missed');
+                    }
+                }
+                grid.appendChild(cell);
+            }
+        }
+
+        function checkPunishment() {
+            const day = getDayNumber();
+            if (day <= 1) return;
+            const yData = getDayData(day - 1);
+            const banner = document.getElementById('punishment-banner');
+            if (!yData) {
+                let consecMissed = 0;
+                for (let i = day - 1; i >= 1; i--) {
+                    const d = getDayData(i);
+                    if (!d || ALL_REQUIRED.filter(id => d[id]).length === 0) consecMissed++;
+                    else break;
+                }
+                banner.style.display = 'block';
+                const texts = [
+                    '50 extra push-ups right now, before you touch anything else today.',
+                    '100 push-ups + post in boys group: "Boys I slipped. Watching me."',
+                    'Delete Facebook and YouTube apps for 48 hours. Right now.',
+                    'Send current shirtless photo to boys group with your current day count.',
+                    'Clock resets. You restart from Day 1 today. Update your start date.'
+                ];
+                const idx = Math.min(consecMissed - 1, 4);
+                document.getElementById('punishment-text').textContent = texts[idx];
+            } else {
+                const cnt = ALL_REQUIRED.filter(id => yData[id]).length;
+                if (cnt < ALL_REQUIRED.length) {
+                    banner.style.display = 'block';
+                    const missed = ALL_REQUIRED.filter(id => !yData[id]);
+                    document.getElementById('punishment-text').textContent = `Yesterday was partial. You missed ${missed.length} task(s). Those carry forward — do them first before marking today's tasks.`;
+                } else {
+                    banner.style.display = 'none';
+                }
+            }
+        }
+
+        function saveLog() {
+            const val = document.getElementById('night-log-text').value;
+            const data = getTodayData();
+            data['log'] = val;
+            saveTodayData(data);
+            const btn = document.querySelector('.save-log-btn');
+            btn.textContent = '✓ Saved';
+            setTimeout(() => btn.textContent = 'Save log', 1500);
+        }
+
+        function confirmReset() {
+            if (confirm('This resets everything — all progress, all days. Are you sure?')) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        function updateHeaderDate() {
+            const d = new Date();
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            document.getElementById('today-date-display').textContent = d.toLocaleDateString('en-US', options);
+        }
+
+        function init() {
+            const start = getStartDate();
+            if (!start) {
+                document.getElementById('setup-screen').style.display = 'flex';
+                document.getElementById('app').style.display = 'none';
+                const inp = document.getElementById('start-date');
+                inp.value = new Date().toISOString().split('T')[0];
+                return;
+            }
+
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+
+            const day = getDayNumber();
+            document.getElementById('header-day-title').textContent = `Day ${day} of 90`;
+            document.getElementById('progress-label').textContent = `Day ${day} / 90`;
+            document.getElementById('progress-pct').textContent = Math.round(day / 90 * 100) + '%';
+            document.getElementById('progress-fill').style.width = Math.round(day / 90 * 100) + '%';
+
+            updateHeaderDate();
+            updatePhaseContent(day);
+            loadTodayChecks();
+            checkPunishment();
+            updateStats();
+            buildGrid();
+
+            const data = getTodayData();
+            checkDayComplete(data);
+        }
+
+        window.addEventListener('load', init);
+    </script>
 </body>
+
 </html>
